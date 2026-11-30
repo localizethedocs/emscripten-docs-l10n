@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-11-30 20:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -47,9 +47,9 @@ msgstr ""
 msgid ""
 "Code is optimized by specifying :ref:`optimization flags <emcc-compiler-"
 "optimization-options>` when running :ref:`emcc <emccdoc>`. The levels "
-"include: :ref:`-O0 <emcc-O0>` (no optimization), :ref:`-O1 <emcc-O1>`, :ref:"
-"`-O2 <emcc-O2>`, :ref:`-Os <emcc-Os>`, :ref:`-Oz <emcc-Oz>`, :ref:`-Og <emcc-"
-"Og>`, and :ref:`-O3 <emcc-O3>`."
+"include: :ref:`-O0 <emcc-O0>` (no optimization), :ref:`-O1 <emcc-"
+"O1>`, :ref:`-O2 <emcc-O2>`, :ref:`-Os <emcc-Os>`, :ref:`-Oz <emcc-"
+"Oz>`, :ref:`-Og <emcc-Og>`, and :ref:`-O3 <emcc-O3>`."
 msgstr ""
 
 #: ../../../source/docs/optimizing/Optimizing-Code.rst:25
@@ -160,10 +160,10 @@ msgstr ""
 
 #: ../../../source/docs/optimizing/Optimizing-Code.rst:62
 msgid ""
-"To also skip non-optimization work at link time, link with ``-"
-"sWASM_BIGINT``. Enabling BigInt support removes the need for Emscripten to "
-"\"legalize\" the Wasm to handle ``i64`` values on the JS/Wasm boundary (as "
-"with BigInts ``i64`` values are legal, and require no extra processing)."
+"Note that JS BigInt integration is enabled by default, which removes the "
+"need for Emscripten to \"legalize\" the Wasm to handle ``i64`` values on the "
+"JS/Wasm boundary (as with BigInts ``i64`` values are legal, and require no "
+"extra processing)."
 msgstr ""
 
 #: ../../../source/docs/optimizing/Optimizing-Code.rst:67
@@ -174,17 +174,16 @@ msgid ""
 "Wasm post-processing. To ensure your flags allow the fastest possible link, "
 "in which the Wasm is not modified after ``wasm-ld``, build with ``-"
 "sERROR_ON_WASM_CHANGES_AFTER_LINK``. With that option you will get an error "
-"during link if Emscripten must perform changes to the Wasm. For example, if "
-"you didn't pass ``-sWASM_BIGINT`` then it will tell you that legalization "
-"forces it to change the Wasm. You will also get an error if you build with "
-"``-O2`` or above, as the Binaryen optimizer would normally be run."
+"during link if Emscripten must perform changes to the Wasm. For example, you "
+"will get an error if you build with ``-O2`` or above, as the Binaryen "
+"optimizer would normally be run."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:80
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:79
 msgid "Advanced compiler settings"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:82
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:81
 msgid ""
 "There are several flags you can :ref:`pass to the compiler <emcc-s-option-"
 "value>` to affect code generation, which will also affect performance — for "
@@ -193,11 +192,11 @@ msgid ""
 "emscripten-core/emscripten/blob/main/src/settings.js>`_."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:85
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:84
 msgid "WebAssembly"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:87
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:86
 msgid ""
 "Emscripten emits WebAssembly by default. You can switch that off with ``-"
 "sWASM=0`` (in which case emscripten will emit JavaScript), which is "
@@ -205,11 +204,11 @@ msgid ""
 "present yet, but the downside is larger and slower code."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:92
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:91
 msgid "Code size"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:94
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:93
 msgid ""
 "This section describes optimisations and issues that are relevant to code "
 "size. They are useful both for small projects or libraries where you want "
@@ -217,11 +216,11 @@ msgid ""
 "sheer size may cause issues (like slow startup speed) that you want to avoid."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:99
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:98
 msgid "Trading off code size and performance"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:101
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:100
 msgid ""
 "You may wish to build the less performance-sensitive source files in your "
 "project using :ref:`-Os <emcc-Os>` or :ref:`-Oz <emcc-Oz>` and the remainder "
@@ -231,23 +230,23 @@ msgid ""
 "<emcc-Os>`.)"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:103
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:102
 msgid ""
 "Separately, you can do the final link/build command with ``-Os`` or ``-Oz`` "
 "to make the compiler focus more on code size when generating WebAssembly "
 "module."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:106
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:105
 msgid "Miscellaneous code size tips"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:108
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:107
 msgid ""
 "In addition to the above, the following tips can help to reduce code size:"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:110
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:109
 msgid ""
 "Use :ref:`the closure compiler <emcc-closure>` on the non-compiled code: ``--"
 "closure 1``. This can hugely reduce the size of the support JavaScript code, "
@@ -257,32 +256,32 @@ msgid ""
 "compiler/docs/api-tutorial3>`_."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:111
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:110
 msgid ""
 "`Floh's blogpost on this topic <http://floooh.github.io/2016/08/27/asmjs-"
 "diet.html>`_ is very helpful."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:112
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:111
 msgid ""
 "Make sure to use gzip compression on your webserver, which all browsers now "
 "support."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:114
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:113
 msgid ""
 "The following compiler settings can help (see ``src/settings.js`` for more "
 "details):"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:116
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:115
 msgid ""
-"Disable inlining when possible, using ``-sINLINING_LIMIT``. Compiling with -"
-"Os or -Oz generally avoids inlining too. (Inlining can make code faster, "
+"Disable inlining when possible, using ``-sINLINING_LIMIT``. Compiling with "
+"-Os or -Oz generally avoids inlining too. (Inlining can make code faster, "
 "though, so use this carefully.)"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:117
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:116
 msgid ""
 "You can use the ``-sFILESYSTEM=0`` option to disable bundling of filesystem "
 "support code (the compiler should optimize it out if not used, but may not "
@@ -290,18 +289,18 @@ msgid ""
 "library, for example."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:118
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:117
 msgid ""
 "The ``ENVIRONMENT`` flag lets you specify that the output will only run on "
 "the web, or only run in node.js, etc. This prevents the compiler from "
 "emitting code to support all possible runtime environments, saving ~2KB."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:121
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:120
 msgid "LTO"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:123
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:122
 msgid ""
 "Link Time Optimization (LTO) lets the compiler do more optimizations, as it "
 "can inline across separate compilation units, and even with system "
@@ -312,17 +311,17 @@ msgid ""
 "libraries to be used."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:130
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:129
 msgid ""
 "Thus, to allow maximal LTO opportunities with the LLVM Wasm backend, build "
 "all source files with ``-flto`` and also link with ``flto``."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:134
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:133
 msgid "EVAL_CTORS"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:136
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:135
 msgid ""
 "Building with ``-sEVAL_CTORS`` will evaluate as much code as possible at "
 "compile time. That includes both the \"global ctor\" functions (functions "
@@ -332,7 +331,7 @@ msgid ""
 "and not need to execute that code, which can save time."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:143
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:142
 msgid ""
 "This optimization can either reduce or increase code size. If a small amount "
 "of code generates many changes in memory, for example, then overall size may "
@@ -340,7 +339,7 @@ msgid ""
 "startup speed and see if the tradeoff is worthwhile in your program."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:148
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:147
 msgid ""
 "You can make an effort to write EVAL_CTORS-friendly code, by deferring "
 "things that cannot be evalled as much as possible. For example, calls to "
@@ -352,13 +351,13 @@ msgid ""
 "are to avoid using ``argc/argv``, to avoid using ``getenv()``, and so forth."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:157
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:156
 msgid ""
 "Logging is shown when using this option so that you can see whether things "
 "can be improved. Here is an example of output from ``emcc -sEVAL_CTORS``:"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:167
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:166
 msgid ""
 "The first line indicates an attempt to eval LLVM's function that runs global "
 "ctors. It evalled some of the function but then it stopped on the WASI "
@@ -368,28 +367,28 @@ msgid ""
 "``2``, that is, build with ``emcc -sEVAL_CTORS=2``:"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:182
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:181
 msgid ""
 "Now it has succeeded to eval ``__wasm_call_ctors`` completely. It then moved "
 "on to ``main``, where it stopped because of a call to WASI's ``fd_write``, "
 "that is, a call to print something."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:187
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:186
 msgid "Very large codebases"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:189
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:188
 msgid ""
 "The previous section on reducing code size can be helpful on very large "
 "codebases. In addition, here are some other topics that might be useful."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:192
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:191
 msgid "Running by itself"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:194
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:193
 msgid ""
 "If you hit memory limits in browsers, it can help to run your project by "
 "itself, as opposed to inside a web page containing other content. If you "
@@ -398,11 +397,11 @@ msgid ""
 "issues."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:197
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:196
 msgid "Module Splitting"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:199
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:198
 msgid ""
 "If your module is large enough that the time to download and instantiate it "
 "is noticeably affecting your application's startup performance, it may be "
@@ -412,15 +411,15 @@ msgid ""
 "feature and subject to change.*"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:203
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:202
 msgid "Other optimization issues"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:208
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:207
 msgid "C++ exceptions"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:210
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:209
 msgid ""
 "Catching C++ exceptions (specifically, emitting catch blocks) is turned off "
 "by default in ``-O1`` (and above). Due to how WebAssembly currently "
@@ -429,21 +428,21 @@ msgid ""
 "this issue)."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:212
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:211
 msgid ""
 "To re-enable exceptions in optimized code, run *emcc* with ``-"
 "sDISABLE_EXCEPTION_CATCHING=0`` (see `src/settings.js <https://github.com/"
 "emscripten-core/emscripten/blob/main/src/settings.js>`_)."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:214
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:213
 msgid ""
 "When exception catching is disabled, a thrown exception terminates the "
 "application. In other words, an exception is still thrown, but it isn't "
 "caught."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:216
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:215
 msgid ""
 "Even with catch blocks not being emitted, there is some code size overhead "
 "unless you build your source files with ``-fno-exceptions``, which will omit "
@@ -452,11 +451,11 @@ msgid ""
 "if they occur)"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:219
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:218
 msgid "C++ RTTI"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:221
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:220
 msgid ""
 "C++ run-time type info support (dynamic casts, etc.) adds overhead that is "
 "sometimes not needed. For example, in Box2D neither rtti nor exceptions are "
@@ -464,32 +463,32 @@ msgid ""
 "then it shrinks the output by 15% (!)."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:224
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:223
 msgid "Memory Growth"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:226
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:225
 msgid ""
 "Building with ``-sALLOW_MEMORY_GROWTH`` allows the total amount of memory "
 "used to change depending on the demands of the application. This is useful "
 "for apps that don't know ahead of time how much they will need."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:229
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:228
 msgid "Viewing code optimization passes"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:231
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:230
 msgid ""
 "Enable :ref:`debugging-EMCC_DEBUG` to output files for each compilation "
 "phase, including the main optimization operations."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:236
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:235
 msgid "Allocation"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:238
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:237
 msgid ""
 "The default ``malloc/free`` implementation used is ``dlmalloc``. You can "
 "also pick ``emmalloc`` (``-sMALLOC=emmalloc``) which is smaller but less "
@@ -498,15 +497,15 @@ msgid ""
 "(see :ref:`Allocator_performance`)."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:245
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:244
 msgid "Unsafe optimizations"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:247
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:246
 msgid "A few **UNSAFE** optimizations you might want to try are:"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:249
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:248
 msgid ""
 "``--closure 1``: This can help with reducing the size of the non-generated "
 "(support/glue) JS code, and with startup. However it can break if you do not "
@@ -514,43 +513,43 @@ msgid ""
 "it!"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:254
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:253
 msgid "Profiling"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:256
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:255
 msgid ""
 "Modern browsers have JavaScript profilers that can help find the slower "
 "parts in your code. As each browser's profiler has limitations, profiling in "
 "multiple browsers is highly recommended."
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:258
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:257
 msgid ""
 "To ensure that compiled code contains enough information for profiling, "
 "build your project with :ref:`profiling <emcc-profiling>` as well as "
 "optimization and other flags:"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:266
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:265
 msgid "Troubleshooting poor performance"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:268
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:267
 msgid ""
 "Emscripten-compiled code can often be close to the speed of a native build. "
 "If the performance is significantly poorer than expected, you can also run "
 "through the additional troubleshooting steps below:"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:270
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:269
 msgid ""
 ":ref:`Building-Projects` is a two-stage process: compiling source code files "
 "to LLVM **and** generating JavaScript from LLVM. Did you build using the "
 "same optimization values in **both** steps (``-O2`` or ``-O3``)?"
 msgstr ""
 
-#: ../../../source/docs/optimizing/Optimizing-Code.rst:271
+#: ../../../source/docs/optimizing/Optimizing-Code.rst:270
 msgid ""
 "Test on multiple browsers. If performance is acceptable on one browser and "
 "significantly poorer on another, then :ref:`file a bug report <bug-"
