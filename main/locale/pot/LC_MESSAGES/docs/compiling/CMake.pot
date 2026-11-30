@@ -1,0 +1,406 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Copyright &copy; 2015, Emscripten Contributors.
+# This file is distributed under the same license as the Emscripten package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Emscripten main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:46+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../source/docs/compiling/CMake.rst:5
+msgid "CMake support"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:7
+msgid ""
+"Emscripten ships with a CMake toolchain file that teaches CMake how to cross-"
+"compile to WebAssembly with :ref:`emcc <emccdoc>`. This page describes how "
+"to configure and build CMake projects with Emscripten, and how to write "
+"``CMakeLists.txt`` files that work well both for native targets and for "
+"Emscripten."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:12
+msgid ""
+"The `test/cmake <https://github.com/emscripten-core/emscripten/tree/main/"
+"test/cmake>`_ directory in the Emscripten repository contains small CMake "
+"projects that are built as part of the Emscripten test suite. They are "
+"useful as working examples of the features described on this page."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:19
+msgid "Configuring and building"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:21
+msgid "Consider a CMake project that you normally build with:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:28
+msgid "To build it with Emscripten, run the configure step through *emcmake*:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:35
+msgid ""
+"*emcmake* is only needed for the configure step: it passes the Emscripten "
+"toolchain file to CMake, and the generated build files then invoke *emcc* "
+"directly. The build step can be run either with ``cmake --build``, or "
+"directly with the build tool of the chosen generator (e.g. ``make`` or "
+"``ninja``). *emmake* is not needed with CMake."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:41
+msgid ""
+"A separate build directory should be for each target platform: a build "
+"directory configured for Emscripten can not simultaneously contain a native "
+"build, or vice versa. For example:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:50
+msgid "To see the exact *emcc* command lines that CMake runs, build with:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:57
+msgid "What emcmake does"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:59
+msgid ""
+"``emcmake`` is a small wrapper over CMake for convenience purposes. The "
+"command ``emcmake cmake [args]`` runs ``cmake [args]`` with the following "
+"additions:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:62
+msgid ""
+"``-DCMAKE_TOOLCHAIN_FILE=<emscripten>/cmake/Modules/Platform/"
+"Emscripten.cmake``, unless a toolchain file was already given on the command "
+"line or in the ``CMAKE_TOOLCHAIN_FILE`` environment variable."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:65
+msgid ""
+"``-DCMAKE_CROSSCOMPILING_EMULATOR=<node>``, the Node.js from the Emscripten "
+"configuration file, unless an emulator was already given. This lets CMake "
+"run the compiled programs (see :ref:`cmake-running-and-testing`)."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:68
+msgid ""
+"On Windows, if no generator was given with ``-G``, ``-G \"MinGW "
+"Makefiles\"`` is used if *mingw32-make* is found on the ``PATH``, or else ``-"
+"G Ninja`` if *ninja* is found. If neither is found, *emcmake* exits with an "
+"error. The Visual Studio generators can not be used with Emscripten."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:74
+msgid "Using the toolchain file without emcmake"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:76
+msgid ""
+"The toolchain file can also be passed to CMake directly, which is useful "
+"e.g. in IDEs or in ``CMakePresets.json`` files:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:83
+msgid ""
+"In an emsdk installation, ``<emscripten>`` is ``<emsdk>/upstream/"
+"emscripten``. For example, a configure preset in ``CMakePresets.json``:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:94
+msgid ""
+"Note that unlike with *emcmake*, ``CMAKE_CROSSCOMPILING_EMULATOR`` is then "
+"not passed on the command line. The toolchain file falls back to looking for "
+"a ``node`` executable on the ``PATH``."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:99
+msgid "Toolchain options"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:101
+msgid ""
+"The following variables can be passed to CMake with ``-D<VAR>=<value>`` to "
+"customize the toolchain:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:104
+msgid "``EMSCRIPTEN_ROOT_PATH``"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:105
+msgid ""
+"Path to the Emscripten directory. By default this is detected from the "
+"location of the toolchain file, or the ``EMSCRIPTEN`` environment variable."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:108
+msgid "``EMSCRIPTEN_FORCE_COMPILERS``"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:109
+msgid ""
+"``ON`` by default, which skips CMake's compiler detection and tells CMake "
+"directly what the compiler supports, since the detection is slow with "
+"Emscripten. Set it to ``OFF`` to run CMake's normal compiler detection."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:113
+msgid "``EMSCRIPTEN_SYSTEM_PROCESSOR``"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:114
+msgid ""
+"The value of ``CMAKE_SYSTEM_PROCESSOR``. Defaults to ``x86``, since some "
+"projects use ``CMAKE_SYSTEM_PROCESSOR`` to detect the bitness of the target."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:119
+msgid "Writing CMakeLists.txt files for Emscripten"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:122
+msgid "Detecting Emscripten"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:124
+msgid ""
+"The toolchain file sets the variable ``EMSCRIPTEN`` (and also ``UNIX``), and "
+"the variable ``EMSCRIPTEN_VERSION`` to the version of Emscripten. Use these "
+"to maintain a single ``CMakeLists.txt`` that builds both natively and with "
+"Emscripten:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:143
+msgid ""
+"In C/C++ code, use the ``__EMSCRIPTEN__`` preprocessor define to detect the "
+"``emcc`` compiler."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:147
+msgid "Choosing the output file type"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:149
+msgid ""
+"By default, an ``add_executable()`` target is linked to a ``.js`` file (with "
+"a ``.wasm`` file on the side). To generate an HTML page instead, set the "
+"executable suffix in the ``CMakeLists.txt`` file:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:157
+msgid "or for a single target:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:163
+msgid ""
+"Other suffixes that *emcc* recognizes, such as ``.mjs``, can be set the same "
+"way. See the :ref:`emcc -o <emcc-o-target>` option for the list of output "
+"types."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:166
+msgid ""
+"Do not add ``-o <file>`` to the compiler or linker flags in order to choose "
+"the output file: CMake passes its own ``-o`` to every compile and link "
+"command, and the two will conflict. To place the output files in a specific "
+"directory, use ``CMAKE_RUNTIME_OUTPUT_DIRECTORY`` or the "
+"``RUNTIME_OUTPUT_DIRECTORY`` target property."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:172
+msgid ""
+"Static libraries (``add_library(... STATIC ...)``) are built as ``.a`` "
+"archives that contain Wasm object files. They can be linked into executables "
+"as usual."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:176
+msgid "Compiler and linker flags"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:178
+msgid ""
+"Emscripten-specific flags are given with the normal CMake commands. Some "
+"flags only affect linking, while others are needed when compiling as well:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:181
+msgid ""
+"Link-only flags include most ``-s`` settings, e.g. ``-sEXPORTED_FUNCTIONS``, "
+"``-sMODULARIZE``, ``-sALLOW_MEMORY_GROWTH``, and options like ``--preload-"
+"file`` and ``--shell-file``. Use ``target_link_options()`` for these."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:185
+msgid ""
+"Flags that change how code is compiled must be passed both when compiling "
+"and when linking. These include ``-pthread``, ``-fwasm-exceptions``, ``-"
+"sMEMORY64`` (or ``-m64``), and the port options like ``-sUSE_SDL=2`` or ``--"
+"use-port=``. Use both ``target_compile_options()`` and "
+"``target_link_options()``, or ``add_compile_options()`` and "
+"``add_link_options()`` to apply them to all targets."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:202
+msgid ""
+"Write ``-s`` settings in the ``-sNAME=VALUE`` form without a space after ``-"
+"s``. Lists can be given without quotes or brackets, e.g. ``-"
+"sEXPORTED_FUNCTIONS=_main,_foo``. For options that take a separate argument, "
+"such as ``--preload-file <path>``, use the ``SHELL:`` prefix to keep the "
+"option and its argument together so that the flag deduplication performed by "
+"CMake will not trip up:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:213
+msgid "Linking JavaScript files"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:215
+msgid ""
+"Emscripten's toolchain file provides an API for linking JavaScript files "
+"into a target. In addition to passing the corresponding *emcc* flag, they "
+"make the target relink when the JavaScript file changes, which does not "
+"happen when passing the flags manually with ``target_link_options()``:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:229
+msgid ""
+"Each function takes the target name, followed by one or more JavaScript "
+"files. See :ref:`Interacting-with-code` for what these files can contain."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:233
+msgid "Optimization and debug builds"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:235
+msgid "The build type is chosen with ``CMAKE_BUILD_TYPE`` as usual:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:241
+msgid ""
+"The flags of the build type are passed both when compiling and when linking. "
+"The default flags are ``-O3 -DNDEBUG`` for ``Release``, ``-Os -DNDEBUG`` for "
+"``MinSizeRel``, ``-O2 -g -DNDEBUG`` for ``RelWithDebInfo``, and ``-g`` for "
+"``Debug``."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:248
+msgid "Finding libraries"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:250
+msgid ""
+"Since Emscripten is a cross-compiler, the libraries and headers of the host "
+"system can not be used. The toolchain file restricts ``find_package()``, "
+"``find_library()``, ``find_path()`` and ``find_file()`` to search only in "
+"Emscripten's sysroot (``<emscripten cache>/sysroot``) and in any paths added "
+"to ``CMAKE_FIND_ROOT_PATH``. ``find_program()`` still searches the host "
+"system, so that host tools like *git* or *python* can be found. *pkg-config* "
+"is likewise pointed to the ``.pc`` files in the sysroot."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:259
+msgid "Emscripten ports"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:261
+msgid ""
+"Emscripten :ref:`ports <building-projects-ports>` such as SDL2 and SDL3 can "
+"be found with ``find_package()``, and linking to them adds the needed ``-"
+"sUSE_*`` flag to both compiling and linking:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:270
+msgid ""
+"``find_package()`` also finds the ``OpenGL``, ``OpenAL`` and ``Threads`` "
+"packages, and *pkg-config* finds the ``.pc`` files for e.g. ``egl``, "
+"``glesv2``, ``glfw3`` and ``sdl``."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:276
+msgid "Configure checks"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:278
+msgid ""
+"Configure-time checks like ``check_include_file()``, "
+"``check_function_exists()`` and ``check_type_size()`` work, and are "
+"performed with *emcc*. Some values that CMake would normally detect, such as "
+"type sizes and the byte order (little-endian), are set by the toolchain file "
+"directly."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:287
+msgid "Running and testing"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:289
+msgid ""
+"When ``CMAKE_CROSSCOMPILING_EMULATOR`` is set (as *emcmake* does), CMake "
+"runs compiled programs with Node.js. This makes ``add_test()`` with *ctest*, "
+"``try_run()``, and custom commands that run a built target work:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:301
+msgid ""
+"Note that programs that use browser-only features (e.g. WebGL) can not be "
+"run this way."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:304
+msgid ""
+"If a project builds a tool that runs on the host during the build (e.g. a "
+"code generator), that tool needs a separate native build, since everything "
+"in an Emscripten build directory is compiled to WebAssembly. One option is "
+"to build the tool with ``ExternalProject_Add()`` without the Emscripten "
+"toolchain file, or to build it beforehand in a separate native build "
+"directory."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:312
+msgid "Other features and limitations"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:314
+msgid ""
+"The Emscripten toolchain file adds support for the following CMake features, "
+"which CMake does not provide for the Emscripten platform on its own:"
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:317
+msgid ""
+"**Whole archive linking**: With CMake 3.24 and newer, the toolchain file "
+"defines the ``WHOLE_ARCHIVE`` link feature, so ``target_link_libraries(app "
+"$<LINK_LIBRARY:WHOLE_ARCHIVE,mylib>)`` links all object files from a static "
+"library (using ``-Wl,--whole-archive``)."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:321
+msgid ""
+"**Shared libraries**: ``add_library(... SHARED ...)`` builds side modules "
+"for :ref:`Dynamic-Linking`. CMake versions 4.2.0 to 4.2.5 and 4.3.0 to 4.3.2 "
+"do not support shared libraries with Emscripten (see `CMake issue 27240 "
+"<https://gitlab.kitware.com/cmake/cmake/-/work_items/27240>`_); with these "
+"versions the toolchain file disables shared library support and prints a "
+"warning."
+msgstr ""
+
+#: ../../../source/docs/compiling/CMake.rst:327
+msgid ""
+"**C++ modules**: With CMake 3.30 and newer, the toolchain file points CMake "
+"to the ``libc++`` standard library modules in the Emscripten sysroot, so "
+"``import std`` works when ``CMAKE_CXX_MODULE_STD`` is enabled."
+msgstr ""
