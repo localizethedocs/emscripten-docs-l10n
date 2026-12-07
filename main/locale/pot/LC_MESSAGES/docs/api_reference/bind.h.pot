@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-12-07 21:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,25 +18,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../source/docs/api_reference/bind.h.rst:5
-msgid "bind.h (under-construction)"
+msgid "bind.h"
 msgstr ""
 
 #: ../../../source/docs/api_reference/bind.h.rst:7
 msgid ""
-"The C++ APIs in `bind.h <https://github.com/emscripten-core/emscripten/blob/"
-"main/system/include/emscripten/bind.h>`_ define"
+"The C++ APIs in `bind.h`_ define the *Embind* functions, classes and macros "
+"that are used to expose C++ functions, classes, value types, enums and "
+"constants to JavaScript."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:9
+#: ../../../source/docs/api_reference/bind.h.rst:11
 msgid "Guide documentation for this API can be found in :ref:`Embind`."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:13
+#: ../../../source/docs/api_reference/bind.h.rst:17
 msgid "Table of Contents"
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:16
-msgid "How to use this API"
 msgstr ""
 
 #: ../../../source/docs/api_reference/bind.h.rst:20
@@ -80,283 +77,350 @@ msgstr ""
 msgid "select_overload and select_const"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:137
-msgid "Functions"
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:147
+#: ../../../source/docs/api_reference/bind.h.rst:102
 msgid ""
-"Registers a function to export to JavaScript. This is called from within an :"
-"cpp:func:`EMSCRIPTEN_BINDINGS` block."
+"Selects a specific overload of an overloaded free function by explicitly "
+"specifying its ``Signature`` template argument, e.g. "
+"``select_overload<int(int)>(&foo)``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:150
-msgid "For example to export the function ``lerp()``"
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:169
-msgid "The name of the function to export (e.g. ``\"lerp\"``)."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:170
-msgid "Function pointer address for the exported function (e.g. ``&lerp``)."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:171
-#: ../../../source/docs/api_reference/bind.h.rst:524
-#: ../../../source/docs/api_reference/bind.h.rst:556
-#: ../../../source/docs/api_reference/bind.h.rst:570
-#: ../../../source/docs/api_reference/bind.h.rst:641
-#: ../../../source/docs/api_reference/bind.h.rst:764
-msgid "|policies-argument|"
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:176
-msgid "Value tuples"
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:182
-#: ../../../source/docs/api_reference/bind.h.rst:223
-msgid ""
-"A typedef of ``ClassType``, the typename of the templated type for the class."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:187
-#: ../../../source/docs/api_reference/bind.h.rst:228
-#: ../../../source/docs/api_reference/bind.h.rst:370
-#: ../../../source/docs/api_reference/bind.h.rst:383
-#: ../../../source/docs/api_reference/bind.h.rst:495
-#: ../../../source/docs/api_reference/bind.h.rst:841
-msgid "Constructor."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:194
-#: ../../../source/docs/api_reference/bind.h.rst:235
-#: ../../../source/docs/api_reference/bind.h.rst:378
-msgid "Destructor."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:199
-msgid ""
-"Note that ``ElementType`` and ``InstanceType`` are typenames (templated "
-"types)."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:204
-#: ../../../source/docs/api_reference/bind.h.rst:248
-msgid "Note that ``Getter`` is a typename (templated type)."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:205
-#: ../../../source/docs/api_reference/bind.h.rst:249
-msgid "Note that ``Setter`` is a typename (templated type)."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:210
-#: ../../../source/docs/api_reference/bind.h.rst:255
-msgid "Note that ``Index`` is an integer template parameter."
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:217
-msgid "Value structs"
-msgstr ""
-
-#: ../../../source/docs/api_reference/bind.h.rst:259
-msgid "Smart pointers"
+#: ../../../source/docs/api_reference/bind.h.rst:106
+msgid "Pointer to the function overload to select."
 msgstr ""
 
 #: ../../../source/docs/api_reference/bind.h.rst:0
 msgid "Returns"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:280
+#: ../../../source/docs/api_reference/bind.h.rst:107
+msgid "``fn``, as a pointer to a function of type ``Signature``."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:117
+msgid ""
+"Selects a specific overload of an overloaded member function, e.g. "
+"``select_overload<void(int)>(&MyClass::foo)``."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:120
+msgid "Pointer to the member function overload to select."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:121
+msgid ""
+"``fn``, as a pointer to a member function of ``ClassType`` with type "
+"``Signature``."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:131
+msgid ""
+"Selects the ``const`` overload of a member function that has both ``const`` "
+"and non-``const`` overloads with the same parameters."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:134
+msgid "Pointer to the ``const`` member function to select."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:135
+msgid "``method``."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:146
+msgid ""
+"Converts a captureless lambda into a plain function pointer, so that it can "
+"be passed to functions such as :cpp:func:`function` "
+"or :cpp:func:`class_::function`. ``internal::LambdaSignature<LambdaType>`` "
+"is the function type of the lambda's ``operator()`` (see `bind.h`_)."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:151
+msgid "A captureless lambda."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:152
+msgid "``fp``, converted to a function pointer."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:156
+msgid "Functions"
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:166
+msgid ""
+"Registers a function to export to JavaScript. This is called from within "
+"an :cpp:func:`EMSCRIPTEN_BINDINGS` block."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:169
+msgid "For example to export the function ``lerp()``"
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:188
+msgid "The name of the function to export (e.g. ``\"lerp\"``)."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:189
+msgid "Function pointer address for the exported function (e.g. ``&lerp``)."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:190
+#: ../../../source/docs/api_reference/bind.h.rst:542
+#: ../../../source/docs/api_reference/bind.h.rst:574
+#: ../../../source/docs/api_reference/bind.h.rst:588
+#: ../../../source/docs/api_reference/bind.h.rst:659
+#: ../../../source/docs/api_reference/bind.h.rst:782
+msgid "|policies-argument|"
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:195
+msgid "Value tuples"
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:201
+#: ../../../source/docs/api_reference/bind.h.rst:242
+msgid ""
+"A typedef of ``ClassType``, the typename of the templated type for the class."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:206
+#: ../../../source/docs/api_reference/bind.h.rst:247
+#: ../../../source/docs/api_reference/bind.h.rst:389
+#: ../../../source/docs/api_reference/bind.h.rst:402
+#: ../../../source/docs/api_reference/bind.h.rst:513
+#: ../../../source/docs/api_reference/bind.h.rst:859
+msgid "Constructor."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:213
+#: ../../../source/docs/api_reference/bind.h.rst:254
+#: ../../../source/docs/api_reference/bind.h.rst:397
+msgid "Destructor."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:218
+msgid ""
+"Note that ``ElementType`` and ``InstanceType`` are typenames (templated "
+"types)."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:223
+#: ../../../source/docs/api_reference/bind.h.rst:267
+msgid "Note that ``Getter`` is a typename (templated type)."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:224
+#: ../../../source/docs/api_reference/bind.h.rst:268
+msgid "Note that ``Setter`` is a typename (templated type)."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:229
+#: ../../../source/docs/api_reference/bind.h.rst:274
+msgid "Note that ``Index`` is an integer template parameter."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:236
+msgid "Value structs"
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:278
+msgid "Smart pointers"
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:299
 msgid "Note that the ``PointerType`` returned is a typename (templated type)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:300
+#: ../../../source/docs/api_reference/bind.h.rst:319
 msgid ""
 "A typedef for the PointerType::element_type, where ``PointerType`` is a "
 "typename (templated type)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:305
+#: ../../../source/docs/api_reference/bind.h.rst:324
 msgid "Note that ``PointerType`` is a typename (templated type)"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:319
+#: ../../../source/docs/api_reference/bind.h.rst:338
 msgid ""
 "A typedef to std::shared_ptr<PointeeType>, where ``PointeeType`` is a "
 "typename (templated type)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:323
+#: ../../../source/docs/api_reference/bind.h.rst:342
 msgid "A typedef for the ``PointerType::element_type``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:335
+#: ../../../source/docs/api_reference/bind.h.rst:354
 msgid "Note that ``PointeeType`` is a typename (templated type)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:344
+#: ../../../source/docs/api_reference/bind.h.rst:363
 msgid "Classes"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:357
+#: ../../../source/docs/api_reference/bind.h.rst:376
 msgid "A typedef of ``T``, the typename of the templated type for the class."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:373
-#: ../../../source/docs/api_reference/bind.h.rst:386
+#: ../../../source/docs/api_reference/bind.h.rst:392
+#: ../../../source/docs/api_reference/bind.h.rst:405
 msgid "Note that ``Args`` is a typename (templated type)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:387
+#: ../../../source/docs/api_reference/bind.h.rst:406
 msgid "Note that ``ReturnType`` is a typename (templated type)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:399
+#: ../../../source/docs/api_reference/bind.h.rst:418
 msgid ""
 "A typedef of ``BaseClass``, the typename of the templated type for the class."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:404
+#: ../../../source/docs/api_reference/bind.h.rst:423
 msgid "Note, is templated function which takes typename ``ClassType``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:453
+#: ../../../source/docs/api_reference/bind.h.rst:472
 msgid ""
 "Note that this is a templated struct taking typename parameter ``InputType`` "
 "and integer ``Index``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:457
+#: ../../../source/docs/api_reference/bind.h.rst:476
 msgid ""
 "This is a typedef to the parent struct typename parameter ``InputType``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:462
+#: ../../../source/docs/api_reference/bind.h.rst:481
 msgid ""
 "Note that this is a template struct taking typename ``... ConstructorArgs``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:468
+#: ../../../source/docs/api_reference/bind.h.rst:487
 msgid ""
 "Note that this is a templated class with typename parameters ``ClassType`` "
 "and ``BaseSpecifier``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:472
+#: ../../../source/docs/api_reference/bind.h.rst:491
 msgid "A typedef of ``ClassType`` (a typename for the class)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:477
+#: ../../../source/docs/api_reference/bind.h.rst:496
 msgid "A typedef of ``BaseSpecifier`` (a typename for the class)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:509
-#: ../../../source/docs/api_reference/bind.h.rst:525
-#: ../../../source/docs/api_reference/bind.h.rst:557
-#: ../../../source/docs/api_reference/bind.h.rst:571
+#: ../../../source/docs/api_reference/bind.h.rst:501
+msgid ""
+"The default constructor is deleted: a ``class_`` must always be constructed "
+"with a name (see below)."
+msgstr ""
+
+#: ../../../source/docs/api_reference/bind.h.rst:527
+#: ../../../source/docs/api_reference/bind.h.rst:543
+#: ../../../source/docs/api_reference/bind.h.rst:575
 #: ../../../source/docs/api_reference/bind.h.rst:589
-#: ../../../source/docs/api_reference/bind.h.rst:606
-#: ../../../source/docs/api_reference/bind.h.rst:642
-#: ../../../source/docs/api_reference/bind.h.rst:661
-#: ../../../source/docs/api_reference/bind.h.rst:688
-#: ../../../source/docs/api_reference/bind.h.rst:702
-#: ../../../source/docs/api_reference/bind.h.rst:721
-#: ../../../source/docs/api_reference/bind.h.rst:742
-#: ../../../source/docs/api_reference/bind.h.rst:765
-#: ../../../source/docs/api_reference/bind.h.rst:778
+#: ../../../source/docs/api_reference/bind.h.rst:607
+#: ../../../source/docs/api_reference/bind.h.rst:624
+#: ../../../source/docs/api_reference/bind.h.rst:660
+#: ../../../source/docs/api_reference/bind.h.rst:679
+#: ../../../source/docs/api_reference/bind.h.rst:706
+#: ../../../source/docs/api_reference/bind.h.rst:720
+#: ../../../source/docs/api_reference/bind.h.rst:739
+#: ../../../source/docs/api_reference/bind.h.rst:760
+#: ../../../source/docs/api_reference/bind.h.rst:783
+#: ../../../source/docs/api_reference/bind.h.rst:796
 msgid "|class_-function-returns|"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:522
+#: ../../../source/docs/api_reference/bind.h.rst:540
 msgid ""
 "Zero-argument form of the class constructor. This invokes the natural "
 "constructor with the arguments specified in the template. See :ref:`embind-"
 "external-constructors` for more information."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:538
+#: ../../../source/docs/api_reference/bind.h.rst:556
 msgid ""
 "Class constructor for objects that use a factory function to create the "
-"object.  This method will accept either a function pointer, ``std::"
-"function`` object or function object which will return a newly constructed "
-"object.  When the ``Callable`` is a function object the function signature "
-"must be explicitly specified in the ``Signature`` template parameter in the "
-"format ``ReturnType (Args...)``.  For ``Callable`` types other than function "
-"objects the method signature will be deduced."
+"object.  This method will accept either a function pointer, "
+"``std::function`` object or function object which will return a newly "
+"constructed object.  When the ``Callable`` is a function object the function "
+"signature must be explicitly specified in the ``Signature`` template "
+"parameter in the format ``ReturnType (Args...)``.  For ``Callable`` types "
+"other than function objects the method signature will be deduced."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:543
+#: ../../../source/docs/api_reference/bind.h.rst:561
 msgid "The following are all valid calls to ``constructor``:"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:552
+#: ../../../source/docs/api_reference/bind.h.rst:570
 msgid "See :ref:`embind-external-constructors` for more information."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:555
-#: ../../../source/docs/api_reference/bind.h.rst:640
+#: ../../../source/docs/api_reference/bind.h.rst:573
+#: ../../../source/docs/api_reference/bind.h.rst:658
 msgid ""
 "Note that ``Callable`` may be either a member function pointer, function "
 "pointer, ``std::function`` or function object."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:617
+#: ../../../source/docs/api_reference/bind.h.rst:635
 msgid "This method is for declaring a method belonging to a class."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:619
+#: ../../../source/docs/api_reference/bind.h.rst:637
 msgid ""
 "On the JavaScript side this is a function that gets bound as a property of "
-"the prototype. For example ``.function(\"myClassMember\", &MyClass::"
-"myClassMember)`` would bind ``myClassMember`` to ``MyClass.prototype."
-"myClassMember`` in the JavaScript.  This method will accept either a pointer-"
-"to-member-function, function pointer, ``std::function`` object or function "
-"object.  When the ``Callable`` is not a pointer-to-member-function it must "
-"accept the ``ClassType`` as the first (``this``) parameter.  When the "
-"``Callable`` is a function object the function signature must be explicitly "
-"specified in the ``Signature`` template parameter in the format ``ReturnType "
-"(Args...)``.  For ``Callable`` types other than function objects the method "
-"signature will be deduced."
+"the prototype. For example ``.function(\"myClassMember\", "
+"&MyClass::myClassMember)`` would bind ``myClassMember`` to "
+"``MyClass.prototype.myClassMember`` in the JavaScript.  This method will "
+"accept either a pointer-to-member-function, function pointer, "
+"``std::function`` object or function object.  When the ``Callable`` is not a "
+"pointer-to-member-function it must accept the ``ClassType`` as the first "
+"(``this``) parameter.  When the ``Callable`` is a function object the "
+"function signature must be explicitly specified in the ``Signature`` "
+"template parameter in the format ``ReturnType (Args...)``.  For ``Callable`` "
+"types other than function objects the method signature will be deduced."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:625
+#: ../../../source/docs/api_reference/bind.h.rst:643
 msgid ""
-"A method name specified in the human-readable well-known symbol format (e."
-"g., ``@@iterator``) is bound using the named ``Symbol`` for JavaScript (e."
-"g., ``Symbol.iterator``)."
+"A method name specified in the human-readable well-known symbol format "
+"(e.g., ``@@iterator``) is bound using the named ``Symbol`` for JavaScript "
+"(e.g., ``Symbol.iterator``)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:628
+#: ../../../source/docs/api_reference/bind.h.rst:646
 msgid "The following are all valid calls to ``function``:"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:652
+#: ../../../source/docs/api_reference/bind.h.rst:670
 msgid ""
-"Makes a bound class iterable in JavaScript by installing ``Symbol."
-"iterator``. This enables use with ``for...of`` loops, ``Array.from()``, and "
-"spread syntax."
+"Makes a bound class iterable in JavaScript by installing "
+"``Symbol.iterator``. This enables use with ``for...of`` loops, "
+"``Array.from()``, and spread syntax."
 msgstr ""
 
 #: ../../../source/docs/api_reference/bind.h.rst:0
 msgid "Template Parameters"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:655
+#: ../../../source/docs/api_reference/bind.h.rst:673
 msgid "The type of elements yielded by the iterator."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:657
+#: ../../../source/docs/api_reference/bind.h.rst:675
 msgid "Name of the bound method that returns the number of elements."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:659
+#: ../../../source/docs/api_reference/bind.h.rst:677
 msgid "Name of the bound method that retrieves an element by index."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:713
+#: ../../../source/docs/api_reference/bind.h.rst:731
 msgid ""
 "Declare a read-only property with the specified ``fieldName`` on the class "
 "using the specified ``getter`` to retrieve the property value.  ``Getter`` "
@@ -364,16 +428,16 @@ msgid ""
 "object.  When ``Getter`` is not pointer-to-member-function, it must accept "
 "an instance of the ``ClassType`` as the ``this`` argument.  When ``Getter`` "
 "is a function object, the property type must be specified as a template "
-"parameter as it cannot be deduced, e.g.: ``myClass."
-"property<int>(\"myIntProperty\", MyIntGetterFunctor());``"
+"parameter as it cannot be deduced, e.g.: "
+"``myClass.property<int>(\"myIntProperty\", MyIntGetterFunctor());``"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:720
-#: ../../../source/docs/api_reference/bind.h.rst:740
+#: ../../../source/docs/api_reference/bind.h.rst:738
+#: ../../../source/docs/api_reference/bind.h.rst:758
 msgid "Note that ``Getter`` is a function template typename."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:732
+#: ../../../source/docs/api_reference/bind.h.rst:750
 msgid ""
 "This is a function template taking typenames ``Setter`` and ``Getter``: "
 "``template<typename Getter, typename Setter>`` which declares a read-write "
@@ -382,135 +446,135 @@ msgid ""
 "a function object.  When ``Getter`` or ``Setter`` is not pointer-to-member-"
 "function, it must accept an instance of the ``ClassType`` as the ``this`` "
 "argument. When ``Getter`` or ``Setter`` is a function object, the property "
-"type must be specified as a template parameter as it cannot be deduced, e."
-"g.: ``myClass.property<int>(\"myIntProperty\", MyIntGetterFunctor(), "
+"type must be specified as a template parameter as it cannot be deduced, "
+"e.g.: ``myClass.property<int>(\"myIntProperty\", MyIntGetterFunctor(), "
 "MyIntSetterFunctor());``"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:741
+#: ../../../source/docs/api_reference/bind.h.rst:759
 msgid "Note that ``Setter`` is a function template typename."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:752
+#: ../../../source/docs/api_reference/bind.h.rst:770
 msgid "This method is for declaring a static function belonging to a class."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:754
+#: ../../../source/docs/api_reference/bind.h.rst:772
 msgid ""
 "On the JavaScript side this is a function that gets bound as a property of "
 "the constructor. For example ``.class_function(\"myStaticFunction\", "
-"&MyClass::myStaticFunction)`` binds ``myStaticFunction`` to ``MyClass."
-"myStaticFunction``."
+"&MyClass::myStaticFunction)`` binds ``myStaticFunction`` to "
+"``MyClass.myStaticFunction``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:759
+#: ../../../source/docs/api_reference/bind.h.rst:777
 msgid ""
-"A method name specified in the human-readable well-known symbol format (e."
-"g., ``@@species``) is bound using the named ``Symbol`` for JavaScript (e.g., "
-"``Symbol.species``)."
+"A method name specified in the human-readable well-known symbol format "
+"(e.g., ``@@species``) is bound using the named ``Symbol`` for JavaScript "
+"(e.g., ``Symbol.species``)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:785
+#: ../../../source/docs/api_reference/bind.h.rst:803
 msgid "Vectors"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:795
+#: ../../../source/docs/api_reference/bind.h.rst:813
 msgid "A function to register a ``std::vector<T>``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:801
+#: ../../../source/docs/api_reference/bind.h.rst:819
 msgid "Maps"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:811
+#: ../../../source/docs/api_reference/bind.h.rst:829
 msgid "A function to register a ``std::map<K, V>``."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:818
+#: ../../../source/docs/api_reference/bind.h.rst:836
 msgid "Enums"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:829
+#: ../../../source/docs/api_reference/bind.h.rst:847
 msgid ""
-"Registers an enum to export to JavaScript. This is called from within an :"
-"cpp:func:`EMSCRIPTEN_BINDINGS` block and works with both C++98 enums and C+"
-"+11 \"enum classes\". See :ref:`embind-enums` for more information."
+"Registers an enum to export to JavaScript. This is called from within "
+"an :cpp:func:`EMSCRIPTEN_BINDINGS` block and works with both C++98 enums and "
+"C++11 \"enum classes\". See :ref:`embind-enums` for more information."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:836
+#: ../../../source/docs/api_reference/bind.h.rst:854
 msgid "A typedef of ``EnumType`` (a typename for the class)."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:843
+#: ../../../source/docs/api_reference/bind.h.rst:861
 msgid "Name of the enum in JavaScript."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:844
+#: ../../../source/docs/api_reference/bind.h.rst:862
 msgid ""
 "Determines how the enumerated values are represented in JavaScript.  "
 "Possible values:  - ``enum_value_type::object`` (default):   Values are "
-"JavaScript objects with a ``.value`` field.  - ``enum_value_type::"
-"number``:   Values are plain numbers matching their corresponding C++ "
-"values.  - ``enum_value_type::string``:   Values are strings containing "
-"their name."
+"JavaScript objects with a ``.value`` field.  - "
+"``enum_value_type::number``:   Values are plain numbers matching their "
+"corresponding C++ values.  - ``enum_value_type::string``:   Values are "
+"strings containing their name."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:845
+#: ../../../source/docs/api_reference/bind.h.rst:863
 msgid "Determines how the enumerated values are represented in JavaScript."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:847
+#: ../../../source/docs/api_reference/bind.h.rst:865
 msgid "Possible values:"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:849
+#: ../../../source/docs/api_reference/bind.h.rst:867
 msgid ""
 "``enum_value_type::object`` (default): Values are JavaScript objects with a "
 "``.value`` field."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:852
+#: ../../../source/docs/api_reference/bind.h.rst:870
 msgid ""
 "``enum_value_type::number``: Values are plain numbers matching their "
 "corresponding C++ values."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:855
+#: ../../../source/docs/api_reference/bind.h.rst:873
 msgid "``enum_value_type::string``: Values are strings containing their name."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:860
+#: ../../../source/docs/api_reference/bind.h.rst:878
 msgid "Registers an enum value."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:862
+#: ../../../source/docs/api_reference/bind.h.rst:880
 msgid "The name of the enumerated value."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:863
+#: ../../../source/docs/api_reference/bind.h.rst:881
 msgid "The enumerated value."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:864
+#: ../../../source/docs/api_reference/bind.h.rst:882
 msgid ""
 "A reference to the current object. This allows chaining of multiple enum "
 "values in the :cpp:func:`EMSCRIPTEN_BINDINGS` block."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:869
+#: ../../../source/docs/api_reference/bind.h.rst:889
 msgid "Constants"
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:879
+#: ../../../source/docs/api_reference/bind.h.rst:899
 msgid ""
-"Registers a constant to export to JavaScript. This is called from within an :"
-"cpp:func:`EMSCRIPTEN_BINDINGS` block."
+"Registers a constant to export to JavaScript. This is called from within "
+"an :cpp:func:`EMSCRIPTEN_BINDINGS` block."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:888
+#: ../../../source/docs/api_reference/bind.h.rst:908
 msgid "The name of the constant."
 msgstr ""
 
-#: ../../../source/docs/api_reference/bind.h.rst:889
+#: ../../../source/docs/api_reference/bind.h.rst:909
 msgid "The constant type. This can be any type known to *embind*."
 msgstr ""

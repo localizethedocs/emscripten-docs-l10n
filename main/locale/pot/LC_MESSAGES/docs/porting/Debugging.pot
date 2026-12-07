@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-12-07 21:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,9 +65,9 @@ msgstr ""
 msgid ""
 "Unlike traditional Unix-style C toolchains, flags must be passed at link "
 "time to preserve or generate debug information (these defaults aim to avoid "
-"unintended bloat in production builds). The most common of these are the :"
-"ref:`-g flags <emcc-gN>`; see the flag documentation or the use cases below "
-"for more detail."
+"unintended bloat in production builds). The most common of these are "
+"the :ref:`-g flags <emcc-gN>`; see the flag documentation or the use cases "
+"below for more detail."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:39
@@ -123,10 +123,11 @@ msgid ""
 "DWARF can be produced at compile time with the *emcc* :ref:`-g flag <emcc-"
 "g>`. Optimization levels above :ref:`-O1 <emcc-O1>` or :ref:`-Og <emcc-Og>` "
 "increasingly degrade LLVM debug information (as with other architectures), "
-"and optimization flags at link time also disable Emscripten's runtime :ref:"
-"`ASSERTIONS <debugging-ASSERTIONS>` checks. Passing a ``-g`` flag at link "
-"time also affects the generated JavaScript code (preserving white-space, "
-"function names, and variable names, which makes the JavaScript debuggable)."
+"and optimization flags at link time also disable Emscripten's "
+"runtime :ref:`ASSERTIONS <debugging-ASSERTIONS>` checks. Passing a ``-g`` "
+"flag at link time also affects the generated JavaScript code (preserving "
+"white-space, function names, and variable names, which makes the JavaScript "
+"debuggable)."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:86
@@ -151,9 +152,9 @@ msgid ""
 "dwarf <emcc-gseparate-dwarf>` option. To speed up linking, the :ref:`-gsplit-"
 "dwarf <emcc-gsplit-dwarf>` option can be used at compile time. See `this "
 "article <https://developer.chrome.com/blog/faster-wasm-debugging/"
-"#scalable_debugging>`_ for more details on debugging large files, and see :"
-"ref:`the next section <debugging-symbolization>` for more ways to reduce "
-"debug info size."
+"#scalable_debugging>`_ for more details on debugging large files, and "
+"see :ref:`the next section <debugging-symbolization>` for more ways to "
+"reduce debug info size."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:111
@@ -304,10 +305,9 @@ msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:249
 msgid ""
-"A number of other useful debug settings are defined in `src/settings.js "
-"<https://github.com/emscripten-core/emscripten/blob/main/src/settings.js>`_. "
-"For more information, search that file for the keywords \"check\" and "
-"\"debug\"."
+"A number of other useful debug settings are documented in :ref:`settings-"
+"reference`. For more information, search that page for the keywords "
+"\"check\" and \"debug\"."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:257
@@ -351,11 +351,11 @@ msgid ""
 "Emscripten also has a ``--memoryprofiler`` option that displays memory usage "
 "in a visual manner. Note that you need to emit HTML (e.g. with a command "
 "like ``emcc test/hello_world.c --memoryprofiler -o page.html``) as the "
-"memory profiler output is rendered onto the page. To view it, load ``page."
-"html`` in your browser (remember to use a :ref:`local webserver <faq-local-"
-"webserver>`). The display auto-updates, so you can open the devtools console "
-"and run a command like ``_malloc(1024 * 1024)``. That will allocate 1MB of "
-"memory, which will then show up on the memory profiler display."
+"memory profiler output is rendered onto the page. To view it, load "
+"``page.html`` in your browser (remember to use a :ref:`local webserver <faq-"
+"local-webserver>`). The display auto-updates, so you can open the devtools "
+"console and run a command like ``_malloc(1024 * 1024)``. That will allocate "
+"1MB of memory, which will then show up on the memory profiler display."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:292
@@ -441,9 +441,9 @@ msgid ""
 "(this is undefined behavior but it does happen in real-world code). In "
 "optimized Emscripten output, each function pointer type is stored in a "
 "separate table based on its original signature, so you *must* call a "
-"function pointer with that same signature to get the right behavior (see :"
-"ref:`portability-function-pointer-issues` in the code portability section "
-"for more information)."
+"function pointer with that same signature to get the right behavior "
+"(see :ref:`portability-function-pointer-issues` in the code portability "
+"section for more information)."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:349
@@ -533,10 +533,10 @@ msgstr ""
 #: ../../../source/docs/porting/Debugging.rst:402
 msgid ""
 "The *AutoDebugger* is the 'nuclear option' for debugging Emscripten code. It "
-"will rewrite the output so it prints out each store to memory. This is "
-"useful for comparing the output for different compiler settings in order to "
-"detect regressions. To run the *AutoDebugger*, compile with the environment "
-"variable ``EMCC_AUTODEBUG=1`` set."
+"instruments the generated WebAssembly so that it logs the path of execution, "
+"each read and write of a local variable, and each load from and store to "
+"memory. This is useful for comparing the output for different compiler "
+"settings in order to detect regressions."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:408
@@ -545,99 +545,102 @@ msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:410
 msgid ""
-"The *AutoDebugger* will rewrite the output so it prints out each store to "
-"memory. This is useful because you can compare the output for different "
-"compiler settings in order to detect regressions."
+"The instrumentation is added by the Binaryen passes ``--log-execution``, ``--"
+"instrument-locals`` and ``--instrument-memory``. The logging functions that "
+"the instrumented code calls are implemented in `src/lib/libautodebug.js`_."
 msgstr ""
 
 #: ../../../source/docs/porting/Debugging.rst:414
 msgid ""
 "The *AutoDebugger* can potentially find **any** problem in the generated "
-"code, so it is strictly more powerful than the ``CHECK_*`` settings and "
-"``SAFE_HEAP``. One use of the *AutoDebugger* is to quickly emit lots of "
-"logging output, which can then be reviewed for odd behavior. The "
-"*AutoDebugger* is also particularly useful for :ref:`debugging regressions "
-"<debugging-autodebugger-regressions>`."
+"code, so it is strictly more powerful than runtime checks such as "
+"``SAFE_HEAP`` and ``STACK_OVERFLOW_CHECK``. One use of the *AutoDebugger* is "
+"to quickly emit lots of logging output, which can then be reviewed for odd "
+"behavior. The *AutoDebugger* is also particularly useful for :ref:`debugging "
+"regressions <debugging-autodebugger-regressions>`."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:420
+#: ../../../source/docs/porting/Debugging.rst:421
 msgid "The *AutoDebugger* has some limitations:"
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:422
+#: ../../../source/docs/porting/Debugging.rst:423
 msgid ""
 "It generates a lot of output. Using *diff* can be very helpful for "
 "identifying changes."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:424
+#: ../../../source/docs/porting/Debugging.rst:425
 msgid ""
-"It prints out simple numerical values rather than pointer addresses (because "
-"pointer addresses change between runs, and hence can't be compared). This is "
-"a limitation because sometimes inspection of addresses can show errors where "
-"the pointer address is 0 or impossibly large. It is possible to modify the "
-"tool to print out addresses as integers in ``tools/autodebugger.py``."
+"Each log line contains a numeric id that identifies the instrumented "
+"location, and the lines for loads and stores also contain the memory address "
+"that was accessed. These ids and addresses can differ between two builds "
+"that use different compiler settings, which shows up as noise when comparing "
+"their output. If needed, the logging functions in `src/lib/libautodebug.js`_ "
+"can be modified to print less (or more) information."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:430
+#: ../../../source/docs/porting/Debugging.rst:433
 msgid ""
 "To run the *AutoDebugger*, compile with the environment variable "
 "``EMCC_AUTODEBUG=1`` set. For example:"
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:446
+#: ../../../source/docs/porting/Debugging.rst:449
 msgid "AutoDebugger Regression Workflow"
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:448
+#: ../../../source/docs/porting/Debugging.rst:451
 msgid "Use the following workflow to find regressions with the *AutoDebugger*:"
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:450
+#: ../../../source/docs/porting/Debugging.rst:453
 msgid ""
 "Compile the working code with ``EMCC_AUTODEBUG=1`` set in the environment."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:451
+#: ../../../source/docs/porting/Debugging.rst:454
 msgid ""
 "Compile the code using ``EMCC_AUTODEBUG=1`` in the environment again, but "
 "this time with the settings that cause the regression. Following this step "
 "we have one build before the regression and one after."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:454
+#: ../../../source/docs/porting/Debugging.rst:457
 msgid "Run both versions of the compiled code and save their output."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:455
+#: ../../../source/docs/porting/Debugging.rst:458
 msgid "Compare the output using a *diff* tool."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:457
+#: ../../../source/docs/porting/Debugging.rst:460
 msgid "Any difference between the outputs is likely to be caused by the bug."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:460
+#: ../../../source/docs/porting/Debugging.rst:463
 msgid ""
-"You may want to use ``-sDETERMINISTIC`` which will ensure that timing and "
+"You may want to pass ``--pre-js src/deterministic.js`` (relative to the "
+"Emscripten directory), which replaces ``Math.random()``, ``Date.now()`` and "
+"``performance.now()`` with deterministic versions, to ensure that timing and "
 "other issues don't cause false positives."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:466
+#: ../../../source/docs/porting/Debugging.rst:471
 msgid "Useful Links"
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:468
+#: ../../../source/docs/porting/Debugging.rst:473
 msgid ""
 "`Links to Wasm debugging-related documents <https://web.dev/webassembly/"
 "#webassembly-debugging>`_"
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:472
+#: ../../../source/docs/porting/Debugging.rst:477
 msgid "Need help?"
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:474
+#: ../../../source/docs/porting/Debugging.rst:479
 msgid ""
 "The :ref:`Emscripten Test Suite <emscripten-test-suite>` contains good "
 "examples of almost all functionality offered by Emscripten. If you have a "
@@ -645,7 +648,7 @@ msgid ""
 "code with similar behavior is able to run."
 msgstr ""
 
-#: ../../../source/docs/porting/Debugging.rst:479
+#: ../../../source/docs/porting/Debugging.rst:484
 msgid ""
 "If you've tried the ideas here and you need more help, please :ref:`contact`."
 msgstr ""
