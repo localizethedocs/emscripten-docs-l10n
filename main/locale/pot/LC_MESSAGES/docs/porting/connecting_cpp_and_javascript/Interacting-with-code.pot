@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-12-07 21:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,10 +120,10 @@ msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:42
 msgid ""
-"Before you can call your code, the runtime environment may need to load a "
-"memory initialization file, preload files, or do other asynchronous "
-"operations depending on optimization and build settings. See :ref:`faq-when-"
-"safe-to-call-compiled-functions` in the FAQ."
+"Before you can call your code, the runtime environment may need to "
+"asynchronously load and compile the WebAssembly module, preload files, or do "
+"other asynchronous operations depending on build settings. See :ref:`faq-"
+"when-safe-to-call-compiled-functions` in the FAQ."
 msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:52
@@ -132,8 +132,8 @@ msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:54
 msgid ""
-"The easiest way to call compiled C functions from JavaScript is to use :js:"
-"func:`ccall` or :js:func:`cwrap`."
+"The easiest way to call compiled C functions from JavaScript is to "
+"use :js:func:`ccall` or :js:func:`cwrap`."
 msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:57
@@ -169,78 +169,105 @@ msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:82
 msgid ""
-"`EXPORTED_FUNCTIONS` affects compilation to JavaScript. If you first compile "
-"to an object file, then compile the object to JavaScript, you need that "
-"option on the second command. If you do it all together as in the example "
-"here (source straight to JavaScript) then this just works, of course."
+":ref:`EXPORTED_FUNCTIONS` and :ref:`EXPORTED_RUNTIME_METHODS` are link-time "
+"settings. That is, they only need to be passed on the command line that "
+"outputs the final JavaScript or HTML."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:87
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:86
 msgid ""
 "After compiling, you can call this function with :js:func:`cwrap` using the "
 "following JavaScript::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:94
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:93
 msgid ""
 "The first parameter is the name of the function to be wrapped, the second is "
 "the return type of the function (or a JavaScript `null` value if there isn't "
 "one), and the third is an array of parameter types (which may be omitted if "
-"there are no parameters). The types are \"number\" (for a JavaScript number "
-"corresponding to a C integer, float, or general pointer), \"string\" (for a "
-"JavaScript string that corresponds to a C ``char*`` that represents a "
-"string) or \"array\" (for a JavaScript array or typed array that corresponds "
-"to a C array; for typed arrays, it must be a Uint8Array or Int8Array)."
+"there are no parameters). The types are:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:101
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:97
 msgid ""
-"You can run this yourself by first opening the generated page **function."
-"html** in a web browser (nothing will happen on page load because there is "
-"no ``main()``). Open a JavaScript environment (**Control-Shift-K** on "
-"Firefox, **Control-Shift-J** on Chrome), and enter the above commands as "
+"``\"number\"``: a JavaScript number corresponding to a C integer or float."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:98
+msgid ""
+"``\"string\"``: a JavaScript string that corresponds to a C ``char*`` that "
+"represents a string."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:100
+msgid ""
+"``\"array\"``: a JavaScript array or typed array that corresponds to a C "
+"array. For typed arrays, it must be a ``Uint8Array`` or ``Int8Array``."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:102
+msgid ""
+"``\"boolean\"``: a C ``bool``. A return value is converted to a JavaScript "
+"``true``/``false``."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:104
+msgid ""
+"``\"pointer\"``: a C pointer. Unlike ``\"number\"``, this lets pointers be "
+"passed and returned as JavaScript numbers when building for wasm64 with ``-"
+"m64``, where they are BigInts at the Wasm boundary, and returns pointers as "
+"unsigned numbers when more than 2GB of memory can be addressed."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:109
+msgid ""
+"You can run this yourself by first opening the generated page "
+"**function.html** in a web browser (nothing will happen on page load because "
+"there is no ``main()``). Open a JavaScript environment (**Control-Shift-K** "
+"on Firefox, **Control-Shift-J** on Chrome), and enter the above commands as "
 "three separate commands, pressing **Enter** after each one. You should get "
 "the results ``3`` and ``5`` — the expected output for these inputs using C++ "
 "integer mathematics."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:110
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:118
 msgid ""
 ":js:func:`ccall` is similar, but receives another parameter with the "
 "parameters to pass to the function:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:125
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:133
 msgid ""
 "This example illustrates a few other points, which you should remember when "
 "using :js:func:`ccall` or :js:func:`cwrap`:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:128
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:136
 msgid ""
 "These methods can be used with compiled **C** functions — name-mangled C++ "
 "functions won't work."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:130
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:138
 msgid ""
 "We highly recommended that you *export* functions that are to be called from "
 "JavaScript:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:133
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:141
 msgid ""
-"Exporting is done at compile time. For example: ``-sEXPORTED_FUNCTIONS=_main,"
-"_other_function`` exports ``main()`` and ``other_function()``."
+"Exporting is done at compile time. For example: ``-"
+"sEXPORTED_FUNCTIONS=_main,_other_function`` exports ``main()`` and "
+"``other_function()``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:136
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:144
 msgid ""
 "Note that you need ``_`` at the beginning of the function names in the "
 "``EXPORTED_FUNCTIONS`` list."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:138
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:146
 msgid ""
 "Note that ``_main`` is mentioned in that list. If you don't have it there, "
 "the compiler will eliminate it as dead code. The list of exported functions "
@@ -248,49 +275,61 @@ msgid ""
 "alive in another manner)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:142
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:150
 msgid ""
 "Emscripten does :ref:`dead code elimination <faq-dead-code-elimination>` to "
 "minimize code size — exporting ensures the functions you need aren't removed."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:145
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:153
 msgid ""
 "At higher optimisation levels (``-O2`` and above), code is minified, "
 "including function names. Exporting functions allows you to continue to "
 "access them using the original name through the global ``Module`` object."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:150
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:158
 msgid ""
-"The compiler will remove code it does not see is used, to improve code size. "
-"If you use ``ccall`` in a place it sees, like code in a ``--pre-js`` or ``--"
-"post-js``, it will just work. If you use it in a place the compiler didn't "
-"see, like another script tag on the HTML or in the JS console like we did in "
-"this tutorial, then because of optimizations and minification you should "
-"export ccall from the runtime, using ``EXPORTED_RUNTIME_METHODS``, for "
-"example using ``-sEXPORTED_RUNTIME_METHODS=ccall,cwrap``, and call it on "
-"``Module`` (which contains everything exported, in a safe way that is not "
-"influenced by minification or optimizations)."
+"``ccall`` and ``cwrap`` are JS library functions, and are not included in "
+"the output by default. Code in a ``--pre-js`` or ``--post-js`` file does not "
+"automatically pull in library functions that it references, so even there "
+"you need to include them explicitly:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:164
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:163
+msgid ""
+"If you call ``ccall`` from code outside of the compiled output, like another "
+"script tag on the HTML page or the JS console as in this tutorial, export it "
+"from the runtime using ``EXPORTED_RUNTIME_METHODS``, for example ``-"
+"sEXPORTED_RUNTIME_METHODS=ccall,cwrap``, and call it on ``Module`` (which "
+"contains everything exported, in a safe way that is not influenced by "
+"minification or optimizations)."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:169
+msgid ""
+"If you only call ``ccall`` from a ``--pre-js`` or ``--post-js`` file, you "
+"can instead include it without exporting it, using ``-"
+"sDEFAULT_LIBRARY_FUNCS_TO_INCLUDE='$ccall'``."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:175
 msgid "Interacting with an API written in C/C++ from NodeJS"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:166
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:177
 msgid "Say you have a C library that exposes some procedures:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:184
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:195
 msgid "Compile the library with emcc:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:190
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:201
 msgid "Require the library and call its procedures from node:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:202
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:213
 msgid ""
 "The ``MODULARIZE`` option makes ``emcc`` emit code in a modular format that "
 "is easy to import and use with ``require()``: ``require()`` of the module "
@@ -299,17 +338,17 @@ msgid ""
 "module as a parameter."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:208
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:219
 msgid ""
 "(Note that we use ``ccall`` here, so we need to add it to the exported "
 "runtime methods, as before.)"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:214
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:225
 msgid "Call compiled C/C++ code \"directly\" from JavaScript"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:216
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:227
 msgid ""
 "Functions in the original source become JavaScript functions, so you can "
 "call them directly if you do type translations yourself — this will be "
@@ -317,115 +356,116 @@ msgid ""
 "complicated."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:221
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:232
 msgid ""
 "To call the method directly, you will need to use the full name as it "
 "appears in the generated code. This will be the same as the original C "
 "function, but with a leading ``_``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:225
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:236
 msgid ""
 "If you use :js:func:`ccall` or :js:func:`cwrap`, you do not need to prefix "
 "function calls with ``_`` -- just use the C name."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:229
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:240
 msgid ""
 "The parameters you pass to and receive from functions need to be primitive "
 "values:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:231
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:242
 msgid "Integer and floating point numbers can be passed as-is."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:232
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:243
 msgid ""
 "Pointers can be passed as-is also, as they are simply integers in the "
 "generated code."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:233
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:244
 msgid ""
 "JavaScript string ``someString`` can be converted to a ``char *`` using "
 "``ptr = stringToNewUTF8(someString)``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:235
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:246
 msgid ""
 "The conversion to a pointer allocates memory, which needs to be freed up via "
-"a call to ``free(ptr)`` afterwards (``_free`` in JavaScript side) -"
+"a call to ``free(ptr)`` afterwards (``_free`` in JavaScript side)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:237
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:248
 msgid ""
 "``char *`` received from C/C++ can be converted to a JavaScript string "
 "using :js:func:`UTF8ToString`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:239
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:250
 msgid ""
 "There are other convenience functions for converting strings and encodings "
 "in :ref:`preamble-js`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:241
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:252
 msgid ""
 "Other values can be passed via :cpp:class:`emscripten::val`. Check out "
 "examples on :ref:`as_handle and take_ownership methods <val_as_handle>`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:247
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:258
 msgid "Calling JavaScript from C/C++"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:249
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:260
 msgid ""
 "Emscripten provides two main approaches for calling JavaScript from C/C++: "
 "running the script using :c:func:`emscripten_run_script` or writing \"inline "
 "JavaScript\"."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:253
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:264
 msgid ""
-"The most direct, but slightly slower, way is to use :c:func:"
-"`emscripten_run_script`. This effectively runs the specified JavaScript code "
-"from C/C++ using ``eval()``. For example, to call the browser's ``alert()`` "
-"function with the text 'hi', you would call the following JavaScript:"
+"The most direct, but slightly slower, way is to "
+"use :c:func:`emscripten_run_script`. This effectively runs the specified "
+"JavaScript code from C/C++ using ``eval()``. For example, to call the "
+"browser's ``alert()`` function with the text 'hi', you would write the "
+"following C code:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:263
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:274
 msgid ""
 "The function ``alert`` is present in browsers, but not in *node* or other "
 "JavaScript shells. A more generic alternative is to call `console.log`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:268
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:279
 msgid ""
 "A faster way to call JavaScript from C is to write \"inline JavaScript\", "
 "using :c:func:`EM_JS` or :c:func:`EM_ASM` (and related macros)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:271
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:282
 msgid ""
 "EM_JS is used to declare JavaScript functions from inside a C file. The "
 "\"alert\" example might be written using EM_JS like::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:286
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:297
 msgid ""
 "EM_JS's implementation is essentially a shorthand for :ref:`implementing a "
 "JavaScript library<implement-c-in-javascript>`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:289
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:300
 msgid ""
 "EM_ASM is used in a similar manner to inline assembly code. The \"alert\" "
 "example might be written with inline JavaScript as::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:302
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:313
 msgid ""
 "When compiled and run, Emscripten will execute the two lines of JavaScript "
 "as if they appeared directly in the generated code. The result would be an "
@@ -434,81 +474,74 @@ msgid ""
 "amount of overhead.)"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:308
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:319
 msgid ""
 "You can also send values from C into JavaScript inside :c:macro:`EM_ASM`, "
 "for example::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:315
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:326
 msgid "This will show ``I received: 100``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:317
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:328
 msgid ""
 "You can also receive values back, for example the following will print out "
 "``I received: 100`` and then ``101``::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:326
-msgid "See the :c:macro:`emscripten.h docs <EM_ASM_>` for more details."
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:337
+msgid "See the :c:macro:`emscripten.h docs <EM_ASM>` for more details."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:330
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:341
 msgid ""
 "You need to specify if the return value is an ``int``, ``double`` or pointer "
-"type using the appropriate macro :c:macro:`EM_ASM_INT`, :c:macro:"
-"`EM_ASM_DOUBLE` or :c:macro:`EM_ASM_PTR`. (:c:macro:`EM_ASM_PTR` is the same "
-"as :c:macro:`EM_ASM_INT` unless ``MEMORY64`` is used, so is mostly needed in "
-"code that wants to be compatible with ``MEMORY64``)."
+"type using the appropriate "
+"macro :c:macro:`EM_ASM_INT`, :c:macro:`EM_ASM_DOUBLE` "
+"or :c:macro:`EM_ASM_PTR`. (:c:macro:`EM_ASM_PTR` is the same "
+"as :c:macro:`EM_ASM_INT` unless building for wasm64 (``-m64``), so is mostly "
+"needed in code that wants to be compatible with wasm64)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:336
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:347
 msgid "The input values appear as ``$0``, ``$1``, etc."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:337
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:348
 msgid "``return`` is used to provide the value sent from JavaScript back to C."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:338
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:349
 msgid ""
 "See how ``{`` and ``}`` are used here to enclose the code. This is necessary "
 "to differentiate the code from the arguments passed later, which are the "
 "input values (this is how C macros work)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:341
-msgid ""
-"When using the :c:macro:`EM_ASM` macro, ensure that you only use single "
-"quotes('). Double quotes(\") will cause a syntax error that is not detected "
-"by the compiler and is only shown when looking at a JavaScript console while "
-"running the offending code."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:345
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:352
 msgid ""
 "clang-format may clobber Javascript constructions, such as ``=>`` turning to "
 "``= >``. To avoid this, add to your ``.clang-format``: "
 "``WhitespaceSensitiveMacros: ['EM_ASM', 'EM_JS', 'EM_ASM_INT', "
 "'EM_ASM_DOUBLE', 'EM_ASM_PTR', 'MAIN_THREAD_EM_ASM', "
 "'MAIN_THREAD_EM_ASM_INT', 'MAIN_THREAD_EM_ASM_DOUBLE', "
-"'MAIN_THREAD_EM_ASM_DOUBLE', 'MAIN_THREAD_ASYNC_EM_ASM']``. Or, turn `clang-"
-"format off`_ by writing ``// clang-format off`` before the ``EM_ASM`` "
-"section and ``// clang-format on`` after it."
+"'MAIN_THREAD_EM_ASM_PTR', 'MAIN_THREAD_ASYNC_EM_ASM', 'EM_ASYNC_JS']``. Or, "
+"turn `clang-format off`_ by writing ``// clang-format off`` before the "
+"``EM_ASM`` section and ``// clang-format on`` after it."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:355
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:362
 msgid "Implement a C API in JavaScript"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:357
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:364
 msgid ""
 "It is possible to implement a C API in JavaScript! This is the approach used "
 "in many of Emscripten's libraries, like SDL1 and OpenGL."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:360
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:367
 msgid ""
 "You can use it to write your own APIs to call from C/C++. To do this you "
 "define the interface, decorating with ``extern`` to mark the methods in the "
@@ -518,40 +551,40 @@ msgid ""
 "library files."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:366
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:373
 msgid ""
 "The `core JS library`_ files are where you will find Emscripten internals. "
 "For example, parts of Emscripten's *libc* are implemented there. You can "
 "also put the JavaScript implementation in your own library file and add it "
 "using the :ref:`emcc option <emcc-js-library>` ``--js-library``. See "
-"`test_jslib`_ in **test/test_other.py** for a complete working example, "
+"`test_jslib`_ in `test/test_core.py`_ for a complete working example, "
 "including the syntax you should use inside the JavaScript library file."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:373
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:380
 msgid ""
 "As a simple example, consider the case where you have some C code like this:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:384
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:391
 msgid ""
 "When using C++ you should encapsulate ``extern void my_js();`` in an "
 "``extern \"C\" {}`` block to prevent C++ name mangling:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:393
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:400
 msgid ""
 "Then you can implement ``my_js`` in JavaScript by simply adding the "
-"implementation to **library.js** (or your own file). Like our other examples "
+"implementation to `libcore.js`_ (or your own file). Like our other examples "
 "of calling JavaScript from C, the example below just creates a dialog box "
 "using a simple ``alert()`` function."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:404
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:411
 msgid "If you add it to your own file, you should write something like"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:414
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:421
 msgid ""
 "``addToLibrary`` copies the properties of the input object into "
 "``LibraryManager.library`` (the global object where all JavaScript library "
@@ -559,11 +592,11 @@ msgid ""
 "object."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:419
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:426
 msgid "JavaScript limits in library files"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:421
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:428
 msgid ""
 "If you're not familiar with JavaScript, say if you're a C/C++ programmer and "
 "just using emscripten, then the following issues probably won't come up, but "
@@ -572,7 +605,7 @@ msgid ""
 "library files."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:427
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:434
 msgid ""
 "To save space, by default, emscripten only includes library properties "
 "referenced from C/C++. It does this by calling ``toString`` on each used "
@@ -585,7 +618,7 @@ msgid ""
 "function can have arbitrary JS, of course)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:438
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:445
 msgid ""
 "To avoid this limitation of JS libraries, you can put code in another file "
 "using the ``--pre-js`` or ``--post-js`` options, which allow arbitrary "
@@ -594,19 +627,19 @@ msgid ""
 "``<script>`` tag."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:443
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:450
 msgid ""
 "Alternatively, if you prefer to use a JS library file, you can have a "
 "function replace itself and have it called during initialization."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:474
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:481
 msgid ""
 "A `__postset` is a string the compiler will emit directly to the output "
 "file. For the example above this code will be emitted."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:499
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:506
 msgid ""
 "You can also put most of your code in the ``xxx__postset`` strings. The "
 "example below each method declares a dependency on ``$method_support`` and "
@@ -615,40 +648,33 @@ msgid ""
 "methods to the functions we actually want."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:541
-msgid ""
-"Note: If you are using node 4.1 or newer you can use multi-line strings. "
-"They are only used at compile time not runtime so output will still run in "
-"ES5 based environments."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:545
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:548
 msgid ""
 "Another option is to put most of your code in an object, not a function,"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:583
-msgid "See the `library_*.js`_ files for other examples."
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:586
+msgid "See the `lib*.js`_ files for other examples."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:587
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:590
 msgid ""
-"JavaScript libraries can declare dependencies (``__deps``), however those "
-"are only for other JavaScript libraries. See examples in `/src <https://"
-"github.com/emscripten-core/emscripten/tree/main/src>`_ with the name format "
-"**library_*.js**"
+"Direct dependencies between JavaScript library symbols are detected "
+"automatically by the compiler. Explicit dependency declarations (``__deps``) "
+"are only needed for compiled C/C++ functions or indirect dependencies that "
+"are not referenced directly in the symbol's body (such as "
+"``$method_support`` above). See examples in `/src/lib <https://github.com/"
+"emscripten-core/emscripten/tree/main/src/lib>`_."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:591
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:596
 msgid ""
-"You can add dependencies for all your methods using ``autoAddDeps(myLibrary, "
-"name)`` where myLibrary is the object with all your methods, and ``name`` is "
-"the thing they all depend upon. This is useful when all the implemented "
-"methods use a JavaScript singleton containing helper methods. See "
-"``library_webgl.js`` for an example."
+"You can add an explicit dependency to all methods in a library using "
+"``autoAddDeps(myLibrary, name)``, where ``myLibrary`` is the object with all "
+"your methods and ``name`` is the symbol they all depend upon."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:597
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:599
 msgid ""
 "The keys passed into `addToLibrary` generate functions that are prefixed by "
 "``_``. In other words ``my_func: function() {},`` becomes ``function "
@@ -656,11 +682,77 @@ msgid ""
 "starting with ``$`` have the ``$`` stripped and no underscore added."
 msgstr ""
 
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:603
+msgid ""
+"A library symbol can use ``__force: true`` to be included even when it is "
+"not referenced, and ``__export: true`` to be exported when included. Use "
+"both decorators to unconditionally include and export a symbol."
+msgstr ""
+
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:606
-msgid "Calling JavaScript functions as function pointers from C"
+msgid ""
+"Other decorators that can be attached to a library symbol ``foo`` include:"
 msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:608
+msgid ""
+"``foo__sig: 'iip'``: the Wasm function signature of the symbol "
+"(see :ref:`interacting-with-code-function-signatures`). Required for some "
+"features, such as ``__i53abi``, ``__async`` variants and dynamic linking."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:611
+msgid ""
+"``foo__proxy: 'sync'``: in multithreaded builds, proxy calls of the function "
+"to the main browser thread. The value can be ``'sync'``, ``'async'`` or "
+"``'none'`` (see :doc:`../pthreads`)."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:614
+msgid ""
+"``foo__async: 'auto'``: marks the function as asynchronous, i.e. it may "
+"return a Promise that Asyncify/JSPI will wait on "
+"(see :ref:`marking_async_functions`)."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:617
+msgid ""
+"``foo__docs: '/** ... */'``: a JSDoc comment emitted before the symbol, used "
+"e.g. by Closure Compiler and for TypeScript definition generation with ``--"
+"emit-tsd``."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:620
+msgid ""
+"``$foo__internal: true``: marks the symbol as an internal helper of the "
+"system libraries. User libraries that depend on such symbols get a warning, "
+"since they are not a stable API."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:623
+msgid ""
+"``foo__noleakcheck: true``: in ASan/LSan builds, memory allocated while the "
+"function is running is not reported as leaked."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:625
+msgid ""
+"``$foo__const: true``: emit a non-function symbol as a JavaScript ``const`` "
+"instead of a ``var``. A plain string value is emitted as a string literal; "
+"prefix it with ``=`` to emit it as a JavaScript expression instead."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:630
+msgid ""
+"See `src/utility.mjs`_ for the full list of supported decorators, and `src/"
+"jsifier.mjs`_ for how they are processed."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:637
+msgid "Calling JavaScript functions as function pointers from C"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:639
 msgid ""
 "You can use ``addFunction`` to return an integer value that represents a "
 "function pointer. Passing that integer to C code then lets it call that "
@@ -668,30 +760,39 @@ msgid ""
 "``addFunction`` will be called."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:613
-msgid "See `test_add_function in test/test_core.py`_ for an example."
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:644
+msgid ""
+"See `test/interop/test_add_function.cpp`_ (run by ``test_add_js_function`` "
+"in `test/test_other.py`_) for an example."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:615
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:647
 msgid ""
 "You should build with ``-sALLOW_TABLE_GROWTH`` to allow new functions to be "
 "added to the table. Otherwise by default the table has a fixed size."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:618
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:650
+msgid ""
+"``addFunction`` is not supported in multi-threaded programs. Each thread has "
+"its own table, so the function pointer is only valid in the thread that "
+"called ``addFunction``."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:654
 msgid ""
 "When using ``addFunction`` with a JavaScript function, you need to provide "
 "an additional second argument, a Wasm function signature string, explained "
 "below. See `test/interop/test_add_function_post.js <https://github.com/"
-"emscripten-core/emscripten/blob/main/test/interop/test_add_function_post."
-"js>`_ for an example."
+"emscripten-core/emscripten/blob/main/test/interop/"
+"test_add_function_post.js>`_ for an example."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:626
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:662
 msgid "Function Signatures"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:628
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:664
 msgid ""
 "The LLVM Wasm backend requires a Wasm function signature string when using "
 "``addFunction`` and in JavaScript libraries. Each character within a "
@@ -699,92 +800,97 @@ msgid ""
 "return type of a function, and remaining characters are for parameter types."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:633
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:669
 msgid "``'v'``: void type"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:634
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:670
 msgid "``'i'``: 32-bit integer type"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:635
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:671
 msgid "``'j'``: 64-bit integer type (see note below)"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:636
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:672
 msgid "``'f'``: 32-bit float type"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:637
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:673
 msgid "``'d'``: 64-bit float type"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:638
-msgid "``'p'``: 32-bit or 64-bit pointer (MEMORY64)"
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:674
+msgid ""
+"``'p'``: pointer (32-bit, or 64-bit when building for wasm64 with ``-m64``)"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:640
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:675
+msgid "``'e'``: externref (an opaque JavaScript value, ``__externref_t`` in C)"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:677
 msgid ""
 "For example, if you add a function that takes an integer and does not return "
 "anything, the signature is ``'vi'``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:643
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:680
 msgid ""
 "When ``'j'`` is used there are several ways in which the parameter value "
-"will be passed to JavaScript. By default, the value will either be passed as "
-"a single BigInt or a pair of JavaScript numbers (double) depending on "
-"whether the ``WASM_BIGINT`` settings is enabled. In addition, if you only "
-"require 53 bits of precision you can add the ``__i53abi`` decorator, which "
-"will ignore the upper bits and the value will be received as a single "
-"JavaScript number (double).  It cannot be used with ``addFunction``.  Here "
-"is an example of a library function that sets the size of a file using a 64-"
-"bit value passed as a 53 bit (double) and returns an integer error code:"
+"will be passed to JavaScript. By default, the value will be passed as a "
+"single BigInt (or as a pair of JavaScript numbers (double) when BigInt "
+"integration is not available, i.e. when building with ``-sWASM=0``). In "
+"addition, if you only require 53 bits of precision you can add the "
+"``__i53abi`` decorator, which will ignore the upper bits and the value will "
+"be received as a single JavaScript number (double).  It cannot be used with "
+"``addFunction``.  Here is an example of a library function that sets the "
+"size of a file using a 64-bit value passed as a 53 bit (double) and returns "
+"an integer error code:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:663
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:700
 msgid ""
-"Using ``-sWASM_BIGINT`` when linking is an alternative method of handling 64-"
-"bit types in libraries.  ```Number()``` may be needed on the JavaScript side "
-"to convert it to a usable value.  See `settings reference <https://"
-"emscripten.org/docs/tools_reference/settings_reference.html?"
-"highlight=environment#wasm-bigint>`_."
+"Without the ``__i53abi`` decorator, 64-bit values are received as BigInt "
+"(see the :ref:`WASM_BIGINT setting <wasm_bigint>`), and ```Number()``` may "
+"be needed on the JavaScript side to convert it to a usable value."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:671
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:708
 msgid "Access memory from JavaScript"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:673
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:710
 msgid ""
-"You can access memory using :js:func:`getValue(ptr, type) <getValue>` and :"
-"js:func:`setValue(ptr, value, type) <setValue>`. The first argument is a "
-"pointer (a number representing a memory address). ``type`` must be an LLVM "
+"You can access memory using :js:func:`getValue(ptr, type) <getValue>` "
+"and :js:func:`setValue(ptr, value, type) <setValue>`. The first argument is "
+"a pointer (a number representing a memory address). ``type`` must be an LLVM "
 "IR type, one of ``i8``, ``i16``, ``i32``, ``i64``, ``float``, ``double`` or "
 "a pointer type like ``i8*`` (or just ``*``)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:679
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:716
 msgid ""
 "There are examples of these functions being used in the tests — see `test/"
-"core/test_utf.in`_ and `test/test_core.py`_."
+"core/test_utf.c`_ and `test/core/test_getValue_setValue.cpp`_ (run by "
+"``test_utf`` and ``test_getValue_setValue`` in `test/test_core.py`_)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:682
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:720
 msgid ""
 "This is a lower-level operation than :js:func:`ccall` and :js:func:`cwrap` — "
 "we *do* need to care what specific type (e.g. integer) is being used."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:686
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:724
 msgid ""
 "You can also access memory 'directly' by manipulating the arrays that "
 "represent memory. This is not recommended unless you are sure you know what "
-"you are doing, and need the additional speed over :js:func:`getValue` and :"
-"js:func:`setValue`."
+"you are doing, and need the additional speed over :js:func:`getValue` "
+"and :js:func:`setValue`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:691
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:729
 msgid ""
 "A case where this might be required is if you want to import a large amount "
 "of data from JavaScript to be processed by compiled code. For example, the "
@@ -792,7 +898,7 @@ msgid ""
 "to process the data, and finally frees the buffer."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:703
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:741
 msgid ""
 "Here ``my_function`` is a C function that receives a single integer "
 "parameter (or a pointer, they are both just 32-bit integers for us) and "
@@ -800,7 +906,14 @@ msgid ""
 "*buf)``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:707
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:745
+msgid ""
+"Note that ``_malloc``, ``_free``, ``HEAPU8`` and ``ccall`` are not exported "
+"on the ``Module`` object by default, so the example above needs to be built "
+"with them explicitly exported, for example:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:753
 msgid ""
 "The converse case of exporting allocated memory into JavaScript can be "
 "tricky when Wasm-based memory is allowed to **grow**, by compiling with ``-"
@@ -809,29 +922,29 @@ msgid ""
 "simply do this:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:729
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:775
 msgid ""
 "Emscripten will refresh the canonical views like ``HEAPU8`` for you, which "
 "you can use to refresh your own views:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:746
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:792
 msgid ""
 "Another option to avoid such problems is to copy the data, when that makes "
 "sense."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:752
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:798
 msgid "Affect execution behaviour"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:754
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:800
 msgid ""
 "``Module`` is a global JavaScript object, with attributes that Emscripten-"
 "generated code calls at various points in its execution."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:757
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:803
 msgid ""
 "Developers provide an implementation of ``Module`` to control how "
 "notifications from Emscripten are displayed, which files that are loaded "
@@ -839,11 +952,11 @@ msgid ""
 "information see :ref:`module`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:765
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:811
 msgid "Environment variables"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:767
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:813
 msgid ""
 "Sometimes compiled code needs to access environment variables (for instance, "
 "in C, by calling the ``getenv()`` function). Emscripten-generated JavaScript "
@@ -851,7 +964,7 @@ msgid ""
 "\"virtualised\" environment is provided."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:772
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:818
 msgid ""
 "The JavaScript object ``ENV`` contains the virtualised environment "
 "variables, and by modifying it you can pass variables to your compiled code. "
@@ -860,14 +973,14 @@ msgid ""
 "convenient way to do this."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:778
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:824
 msgid ""
 "For example, to set an environment variable ``MY_FILE_ROOT`` to be ``\"/usr/"
-"lib/test/\"`` you could add the following JavaScript to your ``Module`` :ref:"
-"`setup code <module-creating>`:"
+"lib/test/\"`` you could add the following JavaScript to your "
+"``Module`` :ref:`setup code <module-creating>`:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:786
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:832
 msgid ""
 "Note that Emscripten will set default values for some environment variables "
 "(e.g. LANG) after you have configured ``ENV``, if you have not set your own "
@@ -875,24 +988,24 @@ msgid ""
 "their value to `undefined`. For example:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:798
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:844
 msgid "Binding C++ and JavaScript — WebIDL Binder and Embind"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:800
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:846
 msgid ""
 "The JavaScript methods for calling compiled C functions are efficient, but "
 "cannot be used with name-mangled C++ functions."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:803
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:849
 msgid ""
 ":ref:`WebIDL-Binder` and :ref:`embind` create bindings between C++ and "
 "JavaScript, allowing C++ code entities to be used in a natural manner from "
 "JavaScript. *Embind* additionally supports calling JavaScript code from C++."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:807
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:853
 msgid ""
 "*Embind* can bind almost any C++ code, including sophisticated C++ "
 "constructs (e.g. ``shared_ptr`` and ``unique_ptr``). The *WebIDL Binder* "
@@ -902,25 +1015,25 @@ msgid ""
 "the `Box2D`_ and `Bullet`_ physics engines."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:814
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:860
 msgid ""
 "Both tools allow mapped items to be used from JavaScript in a similar way. "
 "However they operate at different levels, and use very different approaches "
 "for defining the binding:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:818
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:864
 msgid "*Embind* declares bindings within the C/C++ file."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:819
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:865
 msgid ""
 "*WebIDL-Binder* declares the binding in a separate file. This is run through "
 "the binder tool to create \"glue\" code that is then compiled with the "
 "project."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:823
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:869
 msgid ""
 "There is no strong evidence that one tool is \"better\" than the other in "
 "terms of performance (no comparative benchmarks exist), and both have been "
@@ -929,11 +1042,11 @@ msgid ""
 "project and its build system."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:832
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:878
 msgid "Binding C/C++ and JavaScript - Node-API"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:834
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.rst:880
 msgid ""
 "`Emnapi`_ is an unofficial `Node-API`_ implementation which can be used on "
 "Emscripten. If you would like to port existing Node-API addon to WebAssembly "

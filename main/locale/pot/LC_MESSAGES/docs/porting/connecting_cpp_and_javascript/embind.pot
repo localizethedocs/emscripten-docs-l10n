@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-12-07 21:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,13 +31,19 @@ msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:12
 msgid ""
-"Embind has support for binding most C++ constructs, including those "
-"introduced in C++11 and C++14. Its only significant limitation is that it "
-"does not currently support :ref:`raw pointers with complicated lifetime "
-"semantics <embind-raw-pointers>`."
+"Embind has support for binding most C++11, C++14 and C++17 constructs (such "
+"as ``std::optional``). Its only significant limitation is that it does not "
+"currently support :ref:`raw pointers with complicated lifetime semantics "
+"<embind-raw-pointers>`."
 msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:17
+msgid ""
+"*Embind* requires C++17 or newer since Emscripten 4.0.20. This is the "
+"compiler's default language standard."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:20
 msgid ""
 "This article shows how to use :cpp:func:`EMSCRIPTEN_BINDINGS` blocks to "
 "create bindings for functions, classes, value types, pointers (including "
@@ -47,61 +53,61 @@ msgid ""
 "JavaScript."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:24
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:27
 msgid "In addition to the code in this article:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:26
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:29
 msgid ""
 "There are many other examples of how to use *Embind* in the `Test Suite`_."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:27
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:30
 msgid ""
 "`Connecting C++ and JavaScript on the Web with Embind`_ (slides from CppCon "
 "2014) contains more examples and information about *Embind*'s design "
 "philosophy and implementation."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:31
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:34
 msgid ""
 "*Embind* was inspired by `Boost.Python`_ and uses a very similar approach "
 "for defining bindings."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:36
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:39
 msgid "A quick example"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:38
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:41
 msgid ""
 "The following code uses an :cpp:func:`EMSCRIPTEN_BINDINGS` block to expose "
 "the simple C++ ``lerp()`` :cpp:func:`function` to JavaScript."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:56
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:59
 msgid ""
-"To compile the above example using *embind*, we invoke *emcc* with the :ref:"
-"`bind <emcc-bind>` option::"
+"To compile the above example using *embind*, we invoke *emcc* with the ``-"
+"lembind`` option, which links in the *embind* library::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:61
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:64
 msgid ""
 "The resulting **quick_example.js** file can be loaded as a node module or "
 "via a ``<script>`` tag:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:78
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:81
 msgid ""
 "We use the ``onRuntimeInitialized`` callback to run code when the runtime is "
 "ready, which is an asynchronous operation (in order to compile WebAssembly)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:79
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:82
 msgid "Open the developer tools console to see the output of ``console.log``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:81
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:84
 msgid ""
 "The code in an :cpp:func:`EMSCRIPTEN_BINDINGS` block runs when the "
 "JavaScript file is initially loaded (at the same time as the global "
@@ -109,31 +115,29 @@ msgid ""
 "automatically inferred by *embind*."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:86
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:89
 msgid ""
 "All symbols exposed by *embind* are available on the Emscripten ``Module`` "
 "object."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:89
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:92
 msgid "Always access objects through the :ref:`module` object, as shown above."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:92
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:95
 msgid ""
-"While the objects are also available in the global namespace by default, "
-"there are cases where they will not be (for example, if you use the :term:"
-"`closure compiler` to minify code or wrap compiled code in a function to "
-"avoid polluting the global namespace). You can of course use whatever name "
-"you like for the module by assigning it to a new variable: ``var "
-"MyModuleName = Module;``."
+"*Embind* does not add the bound symbols to the global namespace, so e.g. "
+"calling ``lerp()`` directly instead of ``Module.lerp()`` will not work. You "
+"can of course use whatever name you like for the module by assigning it to a "
+"new variable: ``var MyModuleName = Module;``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:100
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:101
 msgid "Binding libraries"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:102
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:103
 msgid ""
 "Binding code is run as a static constructor and static constructors only get "
 "run if the object file is included in the link, therefore when generating "
@@ -141,32 +145,33 @@ msgid ""
 "include the object file."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:107
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:108
 msgid ""
 "For example, to generate bindings for a hypothetical **library.a** compiled "
 "with Emscripten run *emcc* with ``--whole-archive`` compiler flag::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:113
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:114
 msgid "Classes"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:115
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:116
 msgid ""
 "Exposing classes to JavaScript requires a more complicated binding "
 "statement. For example:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:154
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:155
 msgid ""
-"The binding block defines a chain of member function calls on the temporary :"
-"cpp:class:`class_` object (this same style is used in *Boost.Python*). The "
-"functions register the class, its :cpp:func:`~class_::constructor`, member :"
-"cpp:func:`~class_::function`, :cpp:func:`~class_::class_function` (static) "
-"and :cpp:func:`~class_::property`."
+"The binding block defines a chain of member function calls on the "
+"temporary :cpp:class:`class_` object (this same style is used in "
+"*Boost.Python*). The functions register the class, "
+"its :cpp:func:`~class_::constructor`, "
+"member :cpp:func:`~class_::function`, :cpp:func:`~class_::class_function` "
+"(static) and :cpp:func:`~class_::property`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:160
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:161
 msgid ""
 "This binding block binds the class and all its methods. As a rule you should "
 "bind only those items that are actually needed, as each binding increases "
@@ -174,13 +179,13 @@ msgid ""
 "methods."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:165
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:166
 msgid ""
 "An instance of ``MyClass`` can then be created and used in JavaScript as "
 "shown below:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:177
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:178
 msgid ""
 "The :term:`closure compiler` is unaware of the names of symbols that are "
 "exposed to JavaScript via *Embind*. In order to prevent such symbols from "
@@ -191,13 +196,13 @@ msgid ""
 "code and runtime errors will occur as a result."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:185
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:186
 msgid ""
 "In order to prevent the closure compiler from renaming the symbols in the "
 "above example code it needs to be rewritten as follows:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:197
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:198
 msgid ""
 "Note that this is only needed for code seen by the optimizer, for example as "
 "in ``--pre-js`` or ``--post-js`` as mentioned above, or on ``EM_ASM`` or "
@@ -206,51 +211,56 @@ msgid ""
 "``--closure 1`` to enable the closure compiler."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:204
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:205
 msgid "Memory management"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:206
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:207
 msgid ""
-"The :js:func:`delete()` JavaScript method is provided to manually signal "
-"that a C++ object is no longer needed and can be deleted:"
+"The ``delete()`` JavaScript method is provided to manually signal that a C++ "
+"object is no longer needed and can be deleted:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:219
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:220
 msgid ""
 "Both C++ objects constructed from the JavaScript side as well as those "
 "returned from C++ methods must be explicitly deleted, unless a ``reference`` "
 "return value policy is used (see below)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:224
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:225
 msgid ""
 "The ``try`` … ``finally`` JavaScript construct can be used to guarantee C++ "
 "object handles are deleted for all code paths, regardless of early returns "
 "or errors thrown."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:244
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:245
 msgid "Automatic memory management"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:246
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:247
 msgid "Embind integrates with the `Explicit Resource Management`_ proposal."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:248
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:249
 msgid ""
 "It allows to automatically delete short-lived C++ objects at the end of the "
 "scope when they're declared with a `using` keyword:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:256
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:257
 msgid ""
-"At the moment of writing, this proposal is natively supported in Chromium-"
-"based browsers as well as Babel and TypeScript via transpilation."
+"Embind registers ``delete()`` as the ``[Symbol.dispose]()`` method of each "
+"bound class, but only if ``Symbol.dispose`` is defined by the JavaScript "
+"runtime. Native support for the ``using`` keyword varies between JavaScript "
+"engines; see the `browser compatibility table`_ on MDN for current status. "
+"In environments without native support, code can be transpiled with tools "
+"such as Babel or TypeScript, provided that a ``Symbol.dispose`` polyfill is "
+"loaded before the Emscripten module JavaScript is loaded."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:259
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:265
 msgid ""
 "Embind also supports `finalizers`_, which were added in ECMAScript 2021 "
 "under a `FinalizationRegistry`_ API. Unlike the `using` keyword, finalizers "
@@ -259,30 +269,30 @@ msgid ""
 "unsuitable for general RAII-style resource management."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:265
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:271
 msgid ""
 "Embind uses it for cleanup if available, but only for smart pointers, and "
 "only as a last resort."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:268
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:274
 msgid ""
 "It is strongly recommended that JavaScript code explicitly deletes any C++ "
 "object handles it has received."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:273
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:279
 msgid "Cloning and Reference Counting"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:275
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:281
 msgid ""
 "There are situations in which multiple long-lived portions of the JavaScript "
 "codebase need to hold on to the same C++ object for different amounts of "
 "time."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:279
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:285
 msgid ""
 "To accommodate that use case, Emscripten provides a `reference counting`_ "
 "mechanism in which multiple handles can be produced for the same underlying "
@@ -290,17 +300,56 @@ msgid ""
 "destroyed."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:284
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:290
 msgid ""
-"The :js:func:`clone()` JavaScript method returns a new handle. It must "
-"eventually also be disposed with :js:func:`delete()`:"
+"The ``clone()`` JavaScript method returns a new handle. It must eventually "
+"also be disposed with ``delete()``:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:305
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:311
+msgid "Other handle methods"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:313
+msgid ""
+"In addition to ``delete()`` and ``clone()``, every C++ object handle "
+"provides the following JavaScript methods:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:316
+msgid ""
+"``isDeleted()`` returns ``true`` if this handle has already been deleted."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:317
+msgid ""
+"``isAliasOf(other)`` returns ``true`` if ``other`` is a handle to the same "
+"underlying C++ object (for example, a handle produced by ``clone()``, or a "
+"handle to the same object through a base class)."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:320
+msgid ""
+"``deleteLater()`` schedules the handle to be deleted at a later time, and "
+"returns the handle. Pending deletions are processed by the "
+"``flushPendingDeletes()`` function. To have the queue flushed automatically, "
+"register a delay function with ``setDelayFunction(fn)``: when the first "
+"handle is queued, *embind* calls ``fn(flushPendingDeletes)``, and ``fn`` is "
+"expected to arrange for its argument to be called later."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:327
+msgid ""
+"``flushPendingDeletes`` and ``setDelayFunction`` are not exported on the "
+"``Module`` object by default. Add them to :ref:`EXPORTED_RUNTIME_METHODS` to "
+"use them:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:340
 msgid "Value types"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:307
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:342
 msgid ""
 "Manual memory management for basic types is onerous, so *embind* provides "
 "support for value types. :cpp:class:`Value arrays <value_array>` are "
@@ -308,15 +357,15 @@ msgid ""
 "<value_object>` are converted to and from JavaScript Objects."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:312
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:347
 msgid "Consider the example below:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:357
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:392
 msgid "The JavaScript code does not need to worry about lifetime management."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:365
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:400
 msgid ""
 "It is not recommended to use fields that correspond to regular C++ binding "
 "(such as ``class_<T>``) since those properties will obey the normal lifetime "
@@ -324,15 +373,15 @@ msgid ""
 "See :ref:`Object Ownership <embind-object-ownership>` for more details."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:371
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:406
 msgid "Advanced class concepts"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:376
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:411
 msgid "Object Ownership"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:378
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:413
 msgid ""
 "JavaScript and C++ have very different memory models which can lead to it "
 "being unclear which language owns and is responsible for deleting an object "
@@ -342,19 +391,19 @@ msgid ""
 "JavaScript."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:384
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:419
 msgid ""
 "To use a return value policy, pass the desired policy into function, method, "
 "or property bindings. For example:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:393
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:428
 msgid ""
 "Embind supports three return value policies that behave differently "
 "depending on the return type of the function. The policies work as follows:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:396
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:431
 msgid ""
 "*default (no argument)* - For return by value and reference a new object "
 "will be allocated using the object's copy constructor. JS then owns the "
@@ -362,131 +411,130 @@ msgid ""
 "allowed by default (use an explicit policy below)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:399
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:434
 msgid ""
-":cpp:type:`return_value_policy::take_ownership` - Ownership is transferred "
-"to JS."
+"``return_value_policy::take_ownership`` - Ownership is transferred to JS."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:400
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:435
 msgid ""
-":cpp:type:`return_value_policy::reference` - Reference an existing object "
-"but do not take ownership. Care must be taken to not delete the object while "
-"it is still in use in JS."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:403
-msgid "More details below:"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:406
-msgid "Return Type"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:406
-msgid "Constructor"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:406
-msgid "Cleanup"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:408
-msgid "**default**"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:410
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:418
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:426
-msgid "Value (``T``)"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:410
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:412
-msgid "copy"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:410
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:412
-msgid "JS must delete the copied object."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:412
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:420
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:428
-msgid "Reference (``T&``)"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:414
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:422
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:430
-msgid "Pointer (``T*``)"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:414
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:426
-msgid "n/a"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:414
-msgid "Pointers must explicitly use a return policy."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:416
-msgid "**take_ownership**"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:418
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:420
-msgid "move"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:418
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:420
-msgid "JS must delete the moved object."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:422
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:428
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:430
-msgid "none"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:422
-msgid "JS must delete the object."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:424
-msgid "**reference**"
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:426
-msgid "Reference to a value is not allowed."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:428
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:430
-msgid "C++ must delete the object."
-msgstr ""
-
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:436
-msgid "Raw pointers"
+"``return_value_policy::reference`` - Reference an existing object but do not "
+"take ownership. Care must be taken to not delete the object while it is "
+"still in use in JS."
 msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:438
-msgid ""
-"Because raw pointers have unclear lifetime semantics, *embind* requires "
-"their use to be marked with either :cpp:type:`allow_raw_pointers` or with a :"
-"cpp:type:`return_value_policy`. If the function returns a pointer it is "
-"recommended to use a :cpp:type:`return_value_policy` instead of the general :"
-"cpp:type:`allow_raw_pointers`."
+msgid "More details below:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:444
-msgid "For example:"
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:441
+msgid "Return Type"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:441
+msgid "Constructor"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:441
+msgid "Cleanup"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:443
+msgid "**default**"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:445
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:453
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:461
+msgid "Value (``T``)"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:445
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:447
+msgid "copy"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:445
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:447
+msgid "JS must delete the copied object."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:447
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:455
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:463
+msgid "Reference (``T&``)"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:449
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:457
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:465
+msgid "Pointer (``T*``)"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:449
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:461
+msgid "n/a"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:449
+msgid "Pointers must explicitly use a return policy."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:451
+msgid "**take_ownership**"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:453
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:455
+msgid "move"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:453
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:455
+msgid "JS must delete the moved object."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:457
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:463
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:465
+msgid "none"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:457
+msgid "JS must delete the object."
 msgstr ""
 
 #: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:459
+msgid "**reference**"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:461
+msgid "Reference to a value is not allowed."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:463
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:465
+msgid "C++ must delete the object."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:471
+msgid "Raw pointers"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:473
+msgid ""
+"Because raw pointers have unclear lifetime semantics, *embind* requires "
+"their use to be marked with either :cpp:type:`allow_raw_pointers` or with a "
+"``return_value_policy``. If the function returns a pointer it is recommended "
+"to use a ``return_value_policy`` instead of the "
+"general :cpp:type:`allow_raw_pointers`."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:479
+msgid "For example:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:494
 msgid ""
 "Currently allow_raw_pointers for pointer arguments only serves to allow raw "
 "pointer use, and show that you've thought about the use of the raw pointers. "
@@ -494,94 +542,95 @@ msgid ""
 "for managing object ownership of arguments as well."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:467
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:502
 msgid "External constructors"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:469
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:504
 msgid "There are two ways to specify constructors for a class."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:471
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:506
 msgid ""
 "The :ref:`zero-argument template form <embind-class-zero-argument-"
 "constructor>` invokes the natural constructor with the arguments specified "
 "in the template. For example:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:491
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:526
 msgid ""
 "The :ref:`second form of the constructor <embind-class-function-pointer-"
 "constructor>` takes a function pointer argument, and is used for classes "
 "that construct themselves using a factory function. For example:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:509
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:545
 msgid ""
 "The two constructors present *exactly the same interface* for constructing "
 "the object in JavaScript. Continuing the example above:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:519
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:555
 msgid "Smart pointers"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:521
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:557
 msgid ""
 "To manage object lifetime with smart pointers, *embind* must be told about "
 "the smart pointer type."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:524
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:560
 msgid ""
-"For example, consider managing a class ``C``'s lifetime with ``std::"
-"shared_ptr<C>``. The best way to do this is to use :cpp:func:`~class_::"
-"smart_ptr_constructor` to register the smart pointer type:"
+"For example, consider managing a class ``C``'s lifetime with "
+"``std::shared_ptr<C>``. The best way to do this is to "
+"use :cpp:func:`~class_::smart_ptr_constructor` to register the smart pointer "
+"type:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:537
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:573
 msgid ""
 "When an object of this type is constructed (e.g. using ``new Module.C()``) "
 "it returns a ``std::shared_ptr<C>``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:540
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:576
 msgid ""
-"An alternative is to use :cpp:func:`~class_::smart_ptr` in the :cpp:func:"
-"`EMSCRIPTEN_BINDINGS` block:"
+"An alternative is to use :cpp:func:`~class_::smart_ptr` in "
+"the :cpp:func:`EMSCRIPTEN_BINDINGS` block:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:552
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:588
 msgid ""
 "Using this definition, functions can return ``std::shared_ptr<C>`` or take "
 "``std::shared_ptr<C>`` as arguments, but ``new Module.C()`` would still "
 "return a raw pointer."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:558
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:594
 msgid "unique_ptr"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:560
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:596
 msgid ""
 "*embind* has built-in support for return values of type ``std::unique_ptr``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:563
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:599
 msgid "Custom smart pointers"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:565
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:601
 msgid ""
 "To teach *embind* about custom smart pointer templates, you must specialize "
 "the :cpp:type:`smart_ptr_trait` template."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:571
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:607
 msgid "Non-member-functions on the JavaScript prototype"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:573
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:609
 msgid ""
 "Methods on the JavaScript class prototype can be non-member functions, as "
 "long as the instance handle can be converted to the first argument of the "
@@ -589,17 +638,17 @@ msgid ""
 "JavaScript does not exactly match the behavior of a C++ method."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:601
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:637
 msgid ""
 "If JavaScript calls ``Array10.prototype.get`` with an invalid index, it will "
 "return ``undefined``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:605
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:641
 msgid "Deriving from C++ classes in JavaScript"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:607
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:643
 msgid ""
 "If C++ classes have virtual or abstract member functions, it's possible to "
 "override them in JavaScript. Because JavaScript has no knowledge of the C++ "
@@ -607,17 +656,17 @@ msgid ""
 "calls into JavaScript calls."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:613
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:649
 msgid "Abstract methods"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:615
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:651
 msgid ""
 "Let's begin with a simple case: pure virtual functions that must be "
 "implemented in JavaScript."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:639
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:675
 msgid ""
 ":cpp:func:`~class_::allow_subclass` adds two special methods to the "
 "Interface binding: ``extend`` and ``implement``. ``extend`` allows "
@@ -627,92 +676,112 @@ msgid ""
 "interface."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:646
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:682
 msgid ""
 "The :cpp:type:`pure_virtual` annotation on the function binding allows "
 "JavaScript to throw a helpful error if the JavaScript class does not "
 "override ``invoke()``. Otherwise, you may run into confusing errors."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:653
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:689
 msgid "``extend`` example"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:676
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:712
 msgid "``implement`` example"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:687
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:723
 msgid ""
 "Now ``interfaceObject`` can be passed to any function that takes an "
 "``Interface`` pointer or reference."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:691
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:727
 msgid "Non-abstract virtual methods"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:693
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:729
 msgid ""
 "If a C++ class has a non-pure virtual function, it can be overridden — but "
 "does not have to be. This requires a slightly different wrapper "
 "implementation:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:721
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:757
 msgid ""
 "When implementing ``Base`` with a JavaScript object, overriding ``invoke`` "
 "is optional. The special lambda binding for invoke is necessary to avoid "
 "infinite mutual recursion between the wrapper and JavaScript."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:726
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:762
 msgid "Base classes"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:728
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:764
 msgid "Base class bindings are defined as shown:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:737
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:773
 msgid ""
 "Any member functions defined on ``BaseClass`` are then accessible to "
 "instances of ``DerivedClass``. In addition, any function that accepts an "
 "instance of ``BaseClass`` can be given an instance of ``DerivedClass``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:742
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:778
 msgid "Automatic downcasting"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:744
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:780
 msgid ""
 "If a C++ class is polymorphic (that is, it has a virtual method), then "
 "*embind* supports automatic downcasting of function return values."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:760
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:796
 msgid ""
 "Calling ``Module.getDerivedInstance`` from JavaScript will return a "
 "``Derived`` instance handle from which all of ``Derived``'s methods are "
 "available."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:764
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:800
 msgid ""
 "*Embind* must understand the fully-derived type for automatic downcasting to "
 "work."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:767
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:803
 msgid "*Embind* does not support this unless RTTI is enabled."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:771
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:806
+msgid "Iterable classes"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:808
+msgid ""
+"Bound classes that provide a size method and an element accessor method can "
+"be made iterable in JavaScript with :cpp:func:`class_::iterable`. The "
+"template argument is the element type, and the arguments name the two bound "
+"methods to use. This adds a ``[Symbol.iterator]`` method to the JavaScript "
+"prototype, so instances can be used with ``for...of``, ``Array.from()`` and "
+"the spread syntax:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:840
+msgid ""
+"Vectors registered with :cpp:func:`register_vector` are iterable in the same "
+"way."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:845
 msgid "Overloaded functions"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:773
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:847
 msgid ""
 "Constructors and functions can be overloaded on the number of arguments, but "
 "*embind* does not support overloading based on type. When specifying an "
@@ -720,91 +789,111 @@ msgid ""
 "appropriate signature."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:797
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:869
+msgid "Asynchronous functions"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:871
+msgid ""
+"When building with :ref:`JSPI <asyncify section>`, a bound function or "
+"method that may suspend (for example by calling ``emscripten_sleep()`` or "
+"``val::await()``) must be marked with the ``emscripten::async()`` policy. "
+"The function then returns a ``Promise`` to JavaScript:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:882
+msgid ""
+"The ``async()`` policy is only supported with JSPI. With ``-sASYNCIFY``, do "
+"not use it: a bound function instead returns a ``Promise`` only if it "
+"actually suspended. See :ref:`asyncify_embind` for details."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:889
 msgid "Enums"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:799
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:891
 msgid ""
 "*Embind*'s :cpp:class:`enumeration support <enum_>` works with both C++98 "
 "enums and C++11 \"enum classes\"."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:825
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:917
 msgid ""
 "In both cases, JavaScript accesses enumeration values as properties of the "
 "type."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:834
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:926
 msgid ""
 "You can control how C++ enums are exposed to JavaScript by specifying "
 "``enum_value_type`` when registering the enum."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:837
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:929
 msgid ""
 "By default, enums use ``enum_value_type::object``. Enum values are bound as "
 "JavaScript objects with a ``value`` property containing the underlying C++ "
 "integer."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:856
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:948
 msgid "Alternatively, you can use:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:858
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:950
 msgid ""
 "``enum_value_type::number``: Enum values are bound directly as JavaScript "
 "numbers matching their C++ integer values."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:874
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:966
 msgid ""
 "``enum_value_type::string``: Enum values are bound as JavaScript strings "
 "containing their name."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:889
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:981
 msgid ""
 "Regardless of the ``enum_value_type`` used, enum values can always be used "
 "as arguments to functions expecting the enum type."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:918
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1010
 msgid "Constants"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:920
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1012
 msgid "To expose a C++ :cpp:func:`constant` to JavaScript, simply write:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:928
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1020
 msgid "``SOME_CONSTANT`` can have any type known to *embind*."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:934
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1024
 msgid "Class Properties"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:936
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1026
 msgid ""
-"By default ``property()`` bindings to objects use ``return_value_policy::"
-"copy`` which can very easily lead to memory leaks since each access to the "
-"property will create a new object that must be deleted. Alternatively, use "
+"By default (when no :ref:`return value policy <embind-object-ownership>` is "
+"specified) ``property()`` bindings to objects return a copy of the object, "
+"which can very easily lead to memory leaks since each access to the property "
+"will create a new object that must be deleted. Alternatively, use "
 "``return_value_policy::reference``, so a new object is not allocated and "
 "changes to the object will be reflected in the original object."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:943
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1034
 msgid "Class properties can be defined several ways as seen below."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:999
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1097
 msgid "Memory views"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1001
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1099
 msgid ""
 "In some cases it is valuable to expose raw binary data directly to "
 "JavaScript code as a typed array, allowing it to be used without copying. "
@@ -812,30 +901,46 @@ msgid ""
 "the heap."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1006
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1104
 msgid ""
 "Memory views should be treated like raw pointers; lifetime and validity are "
 "not managed by the runtime and it's easy to corrupt data if the underlying "
 "object is modified or deallocated."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1028
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1126
 msgid ""
 "The calling JavaScript code will receive a typed array view into the "
 "emscripten heap:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1037
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1135
 msgid ""
 "The typed array view will be of the appropriate matching type, such as "
-"Uint8Array for an ``unsigned char`` array or pointer."
+"``Uint8Array`` for an ``unsigned char`` array or pointer."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1044
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1138
+msgid ""
+"To expose an unsigned byte buffer as a ``Uint8ClampedArray`` (for example, "
+"to pass pixel data directly to ``new ImageData(clampedView, width, height)`` "
+"without copying), use ``clamped_memory_view``:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1149
+msgid ""
+"When building with pthreads (``-pthread`` / ``SharedArrayBuffer``), the HTML "
+"specification forbids constructing ``new ImageData(clampedArray, width, "
+"height)`` from a ``Uint8ClampedArray`` backed by a ``SharedArrayBuffer``. In "
+"pthreads builds, reuse an existing ``ImageData`` and copy pixels into it "
+"with ``imageData.data.set(clampedView)``."
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1159
 msgid "Using ``val`` to transliterate JavaScript to C++"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1046
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1161
 msgid ""
 "*Embind* provides a C++ class, :cpp:class:`emscripten::val`, which you can "
 "use to transliterate JavaScript code to C++. Using ``val`` you can call "
@@ -843,215 +948,242 @@ msgid ""
 "them to C++ values like a ``bool``, ``int``, or ``std::string``."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1053
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1168
 msgid ""
 "The example below shows how you can use ``val`` to call the JavaScript `Web "
 "Audio API`_ from C++:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1056
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1171
 msgid ""
 "This example is based on the excellent Web Audio tutorial: `Making sine, "
 "square, sawtooth and triangle waves`_ (stuartmemo.com). There is an even "
 "simpler example in the :cpp:class:`emscripten::val` documentation."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1061
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1176
 msgid "First consider the JavaScript below, which shows how to use the API:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1083
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1195
 msgid "The code can be transliterated to C++ using ``val``, as shown below:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1115
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1223
 msgid ""
 "First we use :cpp:func:`~emscripten::val::global` to get the symbol for the "
-"global ``AudioContext`` object (or ``webkitAudioContext`` if that does not "
-"exist). We then use :cpp:func:`~emscripten::val::new_` to create the "
-"context, and from this context we can create an ``oscillator``, :cpp:func:"
-"`~emscripten::val::set` its properties (again using ``val``) and then play "
-"the tone."
+"global ``AudioContext`` object.  We then "
+"use :cpp:func:`~emscripten::val::new_` to create the context, and from this "
+"context we can create an ``oscillator``, :cpp:func:`~emscripten::val::set` "
+"its properties (again using ``val``) and then play the tone."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1122
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1229
 msgid "The example can be compiled on the Linux/macOS terminal with::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1128
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1235
 msgid "Built-in type conversions"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1130
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1237
 msgid ""
 "Out of the box, *embind* provides converters for many standard C++ types:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1133
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1240
 msgid "C++ type"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1133
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1240
 msgid "JavaScript type"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1135
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1242
 msgid "``void``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1135
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1242
 msgid "undefined"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1137
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1244
 msgid "``bool``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1137
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1244
 msgid "true or false"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1139
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1246
 msgid "``char``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1139
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1141
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1143
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1145
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1147
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1149
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1151
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1157
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1159
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1246
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1248
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1250
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1252
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1254
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1256
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1258
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1264
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1266
 msgid "Number"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1141
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1248
 msgid "``signed char``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1143
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1250
 msgid "``unsigned char``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1145
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1252
 msgid "``short``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1147
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1254
 msgid "``unsigned short``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1149
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1256
 msgid "``int``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1151
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1258
 msgid "``unsigned int``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1153
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1260
 msgid "``long``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1153
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1155
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1260
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1262
 msgid "Number, or BigInt*"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1155
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1262
 msgid "``unsigned long``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1157
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1264
 msgid "``float``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1159
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1266
 msgid "``double``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1161
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1268
 msgid "``int64_t``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1161
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1163
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1268
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1270
 msgid "BigInt**"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1163
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1270
 msgid "``uint64_t``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1165
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1272
 msgid "``std::string``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1165
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1272
 msgid "ArrayBuffer, Uint8Array, Uint8ClampedArray, Int8Array, or String"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1167
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1274
 msgid "``std::wstring``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1167
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1274
+msgid "String (UTF-32 code units, as ``wchar_t`` is 4 bytes)"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1276
+msgid "``std::u16string``"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1276
 msgid "String (UTF-16 code units)"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1169
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1278
+msgid "``std::u32string``"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1278
+msgid "String (UTF-32 code units)"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1280
 msgid "``emscripten::val``"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1169
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1280
 msgid "anything"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1172
-msgid "\\*BigInt when MEMORY64 is used, Number otherwise."
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1283
+msgid "\\*BigInt when building for wasm64 (``-m64``), Number otherwise."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1174
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1285
 msgid ""
-"\\*\\*Requires BigInt support to be enabled with the `-sWASM_BIGINT` flag."
+"\\*\\*Requires BigInt support, which is enabled by default. It is not "
+"available when building with Wasm2JS, i.e. with ``-sWASM=0`` or ``-sWASM=2`` "
+"(the latter disables BigInt support for the whole build, including the Wasm "
+"output)."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1176
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1289
 msgid ""
-"For convenience, *embind* provides factory functions to register ``std::"
-"vector<T, class Allocator=std::allocator<T>>`` (:cpp:func:"
-"`register_vector`), ``std::map<K, V, class Compare=std::less<K>, class "
-"Allocator=std::allocator<std::pair<const K, V>>>`` (:cpp:func:"
-"`register_map`), and ``std::optional<T>`` (:cpp:func:`register_optional`) "
+"For convenience, *embind* provides factory functions to register "
+"``std::vector<T, class Allocator=std::allocator<T>>`` "
+"(:cpp:func:`register_vector`), ``std::map<K, V, class Compare=std::less<K>, "
+"class Allocator=std::allocator<std::pair<const K, V>>>`` "
+"(:cpp:func:`register_map`), and ``std::optional<T>`` (``register_optional``) "
 "types:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1188
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1301
 msgid "A full example is shown below:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1227
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1340
 msgid "The following JavaScript can be used to interact with the above C++."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1281
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1392
+msgid ""
+"When passing a ``std::optional<T>`` from JavaScript to C++, ``undefined`` "
+"maps to ``std::nullopt``. Trailing ``std::optional`` parameters of a bound "
+"function may be omitted entirely when calling it from JavaScript, and "
+"``std::optional`` fields of a :cpp:class:`value_object` may be left out of "
+"the JavaScript object:"
+msgstr ""
+
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1424
 msgid "TypeScript Definitions"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1284
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1427
 msgid "Generating"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1286
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1429
 msgid ""
-"Embind supports generating TypeScript definition files from :cpp:func:"
-"`EMSCRIPTEN_BINDINGS` blocks. To generate **.d.ts** files invoke *emcc* with "
-"the :ref:`embind-emit-tsd <emcc-emit-tsd>` option::"
+"Embind supports generating TypeScript definition files "
+"from :cpp:func:`EMSCRIPTEN_BINDINGS` blocks. To generate **.d.ts** files "
+"invoke *emcc* with the :ref:`--emit-tsd <emcc-emit-tsd>` option::"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1292
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1435
 msgid ""
 "Running this command will build the program with an instrumented version of "
 "embind that is then run in *node* to generate the definition files. Not all "
@@ -1060,49 +1192,49 @@ msgid ""
 "and `embind_tsgen.d.ts`_."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1299
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1442
 msgid "Custom ``val`` Definitions"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1301
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1444
 msgid ""
 ":cpp:class:`emscripten::val` types are mapped to TypeScript's `any` type by "
 "default, which does not provide much useful information for API's that "
 "consume or produce `val` types. To give better type information, custom "
-"`val` types can be registered using :cpp:func:`EMSCRIPTEN_DECLARE_VAL_TYPE` "
-"in combination with :cpp:class:`emscripten::register_type`. An example below:"
+"`val` types can be registered using ``EMSCRIPTEN_DECLARE_VAL_TYPE`` in "
+"combination with ``emscripten::register_type``. An example below:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1307
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1450
 msgid "Two registration forms are supported:"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1309
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1452
 msgid ""
 "Single parameter: ``register_type<T>(definition)`` — the provided string is "
 "inlined"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1310
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1453
 msgid "everywhere the type appears."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1311
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1454
 msgid ""
 "Two parameters: ``register_type<T>(name, definition)`` — creates a named "
 "TypeScript"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1312
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1455
 msgid ""
 "type alias (``type name = definition;``) and uses ``name`` at call sites."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1333
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1476
 msgid "``nonnull`` Pointers"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1335
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1478
 msgid ""
 "C++ functions that return pointers generate TS definitions with "
 "``<SomeClass> | null`` to allow ``nullptr`` by default. If the C++ function "
@@ -1111,18 +1243,18 @@ msgid ""
 "null`` from TS. This avoids having to handle the ``null`` case in TS."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1342
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1485
 msgid "Performance"
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1344
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1487
 msgid ""
 "At time of writing there has been no *comprehensive* *embind* performance "
 "testing, either against standard benchmarks, or relative to :ref:`WebIDL-"
 "Binder`."
 msgstr ""
 
-#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1348
+#: ../../../source/docs/porting/connecting_cpp_and_javascript/embind.rst:1491
 msgid ""
 "The call overhead for simple functions has been measured at about 200 ns. "
 "While there is room for further optimisation, so far its performance in real-"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-12-07 21:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,8 +23,8 @@ msgstr ""
 
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:7
 msgid ""
-"Emscripten supports lazy loading of binary data from HTTP servers using :"
-"term:`XHR`. This functionality can be used to create a backend for "
+"Emscripten supports lazy loading of binary data from HTTP servers "
+"using :term:`XHR`. This functionality can be used to create a backend for "
 "synchronous file access from compiled code."
 msgstr ""
 
@@ -39,9 +39,9 @@ msgstr ""
 
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:11
 msgid ""
-"This mechanism is only possible in `Web Workers <https://developer.mozilla."
-"org/en/docs/Web/Guide/Performance/Using_web_workers>`_ (due to browser "
-"limitations)."
+"This mechanism is only possible in `Web Workers <https://"
+"developer.mozilla.org/en/docs/Web/Guide/Performance/Using_web_workers>`_ "
+"(due to browser limitations)."
 msgstr ""
 
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:13
@@ -57,13 +57,11 @@ msgstr ""
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:19
 msgid ""
 "An example of how to implement a synchronous virtual XHR backed file system "
-"is provided in the test code at `test/test_browser.py <https://github.com/"
-"emscripten-core/emscripten/blob/1.29.12/tests/test_browser.py#L1313>`_ (see "
-"``test_chunked_synchronous_xhr``). The test case also contains an HTTP "
-"server (see `test_chunked_synchronous_xhr_server <https://github.com/"
-"emscripten-core/emscripten/blob/1.29.12/tests/test_browser.py#L14>`_) "
-"showing CORS headers that might need to be set (if the resources are hosted "
-"from the same domain Emscripten runs from, there is no issue)."
+"is provided in the test code at `test/test_browser.py`_ (see "
+"``test_chunked_synchronous_xhr``). The test case also uses an HTTP server "
+"(see ``make_test_chunked_synchronous_xhr_server`` in the same file) showing "
+"CORS headers that might need to be set (if the resources are hosted from the "
+"same domain Emscripten runs from, there is no issue)."
 msgstr ""
 
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:21
@@ -97,9 +95,9 @@ msgstr ""
 
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:32
 msgid ""
-"The test code simply creates a file in the virtual file system using :js:"
-"func:`FS.createLazyFile` and sets the compiled code to use the same file (**/"
-"bigfile**):"
+"The test code simply creates a file in the virtual file system "
+"using :js:func:`FS.createLazyFile` and sets the compiled code to use the "
+"same file (**/bigfile**):"
 msgstr ""
 
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:42
@@ -145,6 +143,5 @@ msgstr ""
 
 #: ../../../source/docs/porting/files/Synchronous-Virtual-XHR-Backed-File-System-Usage.rst:62
 msgid ""
-"The `test code <https://github.com/emscripten-core/emscripten/blob/1.29.12/"
-"tests/test_browser.py#L1286>`_ that does this is shown below:"
+"The `test code <test/test_browser.py_>`__ that does this is shown below:"
 msgstr ""
