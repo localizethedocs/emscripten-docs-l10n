@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-12-15 04:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -210,8 +210,8 @@ msgstr ""
 #: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:98
 msgid ""
 "``--serve_root <path>``: Specify a custom directory to use as the root "
-"directory for the spawned web server. By default, the directory where the **."
-"html** file resides is used."
+"directory for the spawned web server. By default, the directory where the "
+"**.html** file resides is used."
 msgstr ""
 
 #: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:99
@@ -238,71 +238,80 @@ msgstr ""
 #: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:102
 msgid ""
 "``--hostname <name>``: Specify the web server TCP hostname. The default "
-"hostname is ``localhost``."
+"hostname is ``127.0.0.1``, which only accepts connections from the local "
+"computer."
 msgstr ""
 
 #: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:103
+msgid ""
+"``--public``: Listen on all network interfaces, so that the web server can "
+"be accessed from other computers on the LAN. This is a shorthand for ``--"
+"hostname 0.0.0.0``. If both ``--public`` and ``--hostname`` are passed, the "
+"last one takes effect. ``--android`` implies ``--public``."
+msgstr ""
+
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:104
 msgid ""
 "``--timeout_returncode <code>``: Specifies the process return code that "
 "*emrun* quits with if a page run timeout occurs. By default this is "
 "``99999``."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:107
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:108
 msgid "Controlling log output"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:109
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:110
 msgid "The following command line flags affect logging output:"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:111
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:112
 msgid "``--verbose``: Print detailed information about *emrun* internal steps."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:112
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:113
 msgid ""
 "``--log_stdout <filename>``: Write all ``stdout`` messages from the "
 "application to the named file (instead of printing to terminal)."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:113
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:114
 msgid ""
 "``--log_stderr <filename>``: Write all ``stderr`` messages from the "
 "application to the named file (instead of printing to terminal)."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:114
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:115
 msgid ""
 "``--system_info``: Print detailed information about the current system "
 "before launching. This is useful during automated runs when you want to "
 "capture hardware information to logs."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:115
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:116
 msgid ""
 "``--browser_info``: Print information about which browser is about to be "
 "launched."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:116
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:117
 msgid ""
 "``--no_emrun_detect``: Hide the warning message that is launched if a target "
 "**.html** file is detected to not have been built with ``--emrun``."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:120
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:121
 msgid "Cleaning up after the run"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:122
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:123
 msgid ""
 "These command line flags allow you to clean up open browser processes before "
 "starting a new run — this is important for automated testing on build "
 "servers:"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:124
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:125
 msgid ""
 "``--kill_start``: Terminate all instances of the target browser process "
 "before starting the run. Pass this flag to ensure that no old (hung) "
@@ -310,7 +319,7 @@ msgid ""
 "current run. This is disabled by default."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:125
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:126
 msgid ""
 "``--kill_exit``: Terminate all instances of the target browser process when "
 "*emrun* quits. Pass this flag to ensure that browser pages closed when the "
@@ -320,102 +329,107 @@ msgid ""
 "properly."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:127
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:128
 msgid ""
 "These operations cause the browser process to be forcibly terminated.  Any "
 "windows or tabs you have open will be closed, including any that might "
 "contain unsaved data."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:131
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:132
 msgid "Running web pages in Firefox"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:133
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:134
 msgid ""
 "When running web pages via ``emrun`` using Firefox, you may want to set one "
 "or more of the following browser prefs: ::"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:166
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:167
 msgid ""
 "To set a Firefox browser pref, navigate to the page ``about:config`` in the "
 "browser navigation bar."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:169
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:170
 msgid "Running web pages on an Android device"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:171
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:172
 msgid "*emrun* can automate browser-based testing on Android."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:173
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:174
 msgid "For this to work, you need to:"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:175
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:176
 msgid ""
 "Connect an Android phone to the local system via USB, with its developer "
 "mode enabled. There is no need to root the phone."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:176
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:177
 msgid ""
 "Install the *adb* tool on the host system and make sure it is present in the "
 "``PATH`` environment variable."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:177
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:178
 msgid ""
 "Check that *adb* is working by calling ``adb devices`` to see that your "
 "device is listed."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:178
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:179
 msgid "Install any browser apk to the device that you want to be able to run."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:180
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:181
 msgid ""
 "To run on Android, add the ``--android`` command line flag and use the ``--"
 "browser <alias>`` command line flag to explicitly choose the correct browser "
 "to run."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:182
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:183
 msgid ""
 "Omitting ``--browser`` (to launch a default Android browser) is not "
 "supported."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:184
-msgid "Running on Android will omit the ``--hostname`` option"
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:185
+msgid ""
+"``--android`` implies ``--public``: the web server listens on all network "
+"interfaces, since the Android device connects to it via the LAN address of "
+"the computer. Pass ``--hostname`` to override this. With ``--"
+"android_tunnel``, the device connects via ``localhost`` instead, and the "
+"default hostname ``127.0.0.1`` is used."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:186
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:187
 msgid ""
 "The following browser aliases have been tested and shown to work: ``firefox, "
 "firefox_beta, firefox_aurora, firefox_nightly, chrome, chrome_beta, opera``."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:188
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:189
 msgid ""
 "The following browser aliases are also supported, but have known issues:"
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:190
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:191
 msgid ""
 "``opera_mini``: The browser launches, but for some reason it times out when "
 "trying to load any page."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:191
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:192
 msgid "``dolphin``: Works, but does not support WebGL."
 msgstr ""
 
-#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:193
+#: ../../../source/docs/compiling/Running-html-files-with-emrun.rst:194
 msgid ""
 "Otherwise, using *emrun* for browser-based testing on Android is the same as "
 "when testing on the host system."
