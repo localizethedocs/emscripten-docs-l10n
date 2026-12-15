@@ -37,9 +37,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-06-19 09:26:21 -0700",
-      "hash" : "8484a7b66c2c1a26cc6d3281ace2c36e78a2a417",
-      "title" : "Avoid varargs in socket syscall layer. NFC (#27153)"
+      "date" : "2026-12-14 16:48:23 -0800",
+      "hash" : "352d368f1b3f3542adf4b695a02f6fd6e871eee9",
+      "title" : "Migrate compiler settings from JS to TOML (#28488)"
     }
   },
   "type" : "branch",
