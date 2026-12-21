@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Emscripten main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-18 07:11+0000\n"
+"POT-Creation-Date: 2026-12-21 17:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -112,9 +112,7 @@ msgid ""
 "may be stripped if they are not exported on the ``Module`` object. The "
 "compiler is aware of code in :ref:`--pre-js <emcc-pre-js>` and :ref:`--post-"
 "js <emcc-post-js>`, so you can safely use the runtime from there. "
-"Alternatively, you can use ``EXPORTED_RUNTIME_METHODS``, see `src/settings."
-"js <https://github.com/emscripten-core/emscripten/blob/main/src/settings."
-"js>`_."
+"Alternatively, you can use :ref:`EXPORTED_RUNTIME_METHODS`."
 msgstr ""
 
 #: ../../../source/docs/tools_reference/emcc.rst:69
@@ -173,8 +171,7 @@ msgstr ""
 #: ../../../source/docs/tools_reference/emcc.rst:99
 msgid ""
 "[different OPTIONs affect at different stages, most at link time] Emscripten "
-"build options. For the available options, see `src/settings.js <https://"
-"github.com/emscripten-core/emscripten/blob/main/src/settings.js>`_."
+"build options. For the available options, see :ref:`settings-reference`."
 msgstr ""
 
 #: ../../../source/docs/tools_reference/emcc.rst:102
@@ -234,9 +231,9 @@ msgstr ""
 msgid ""
 "Options can be specified as a single argument with or without a space "
 "between the ``-s`` and option name.  e.g. ``-sFOO`` or ``-s FOO``. It's "
-"`highly recommended <https://emscripten.org/docs/getting_started/FAQ."
-"html#how-do-i-specify-s-options-in-a-cmake-project>`_ you use the notation "
-"without space."
+"`highly recommended <https://emscripten.org/docs/getting_started/"
+"FAQ.html#how-do-i-specify-s-options-in-a-cmake-project>`_ you use the "
+"notation without space."
 msgstr ""
 
 #: ../../../source/docs/tools_reference/emcc.rst:146
@@ -404,18 +401,11 @@ msgid ""
 "locations."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:256
-msgid ""
-"When used with ``-sWASM=2``, two symbol files are created. ``[name].js."
-"symbols`` (with WASM symbols) and ``[name].wasm.js.symbols`` (with ASM.js "
-"symbols)"
-msgstr ""
-
-#: ../../../source/docs/tools_reference/emcc.rst:260
+#: ../../../source/docs/tools_reference/emcc.rst:258
 msgid "``--emit-minification-map <file>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:261
+#: ../../../source/docs/tools_reference/emcc.rst:259
 msgid ""
 "[link] In cases where emscripten performs import/export minification this "
 "option can be used to output a file that maps minified names back to their "
@@ -423,49 +413,46 @@ msgid ""
 "the form ``<minname>:<origname>``."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:269
+#: ../../../source/docs/tools_reference/emcc.rst:267
 msgid "``-flto``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:270
+#: ../../../source/docs/tools_reference/emcc.rst:268
 msgid "[compile+link] Enables link-time optimizations (LTO)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:275
+#: ../../../source/docs/tools_reference/emcc.rst:273
 msgid "``--closure 0|1|2``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:276
+#: ../../../source/docs/tools_reference/emcc.rst:274
 msgid "[link] Runs the :term:`Closure Compiler`. Possible values are:"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:279
+#: ../../../source/docs/tools_reference/emcc.rst:277
 msgid "``0``: No closure compiler (default)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:280
+#: ../../../source/docs/tools_reference/emcc.rst:278
 msgid ""
-"``1``: Run closure compiler. This greatly reduces the size of the support "
-"JavaScript code (everything but the WebAssembly or asm.js). Note that this "
-"increases compile time significantly."
+"``1``: Run closure compiler. This greatly reduces the size of the generated "
+"JavaScript support code. Note that this increases compile time significantly."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:281
+#: ../../../source/docs/tools_reference/emcc.rst:279
 msgid ""
-"``2``: Run closure compiler on *all* the emitted code, even on **asm.js** "
-"output in **asm.js** mode. This can further reduce code size, but does "
-"prevent a significant amount of **asm.js** optimizations, so it is not "
-"recommended unless you want to reduce code size at all costs."
+"``2``: Run closure compiler on *all* the emitted JavaScript code, even on "
+"**wasm2js** output in **wasm2js** mode. This can further reduce code size."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:285
+#: ../../../source/docs/tools_reference/emcc.rst:283
 msgid ""
 "Consider using ``-sMODULARIZE`` when using closure, as it minifies globals "
-"to names that might conflict with others in the global scope. ``MODULARIZE`` "
-"puts all the output into a function (see ``src/settings.js``)."
+"to names that might conflict with others in the global "
+"scope. :ref:`MODULARIZE` puts all the output into a function."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:286
+#: ../../../source/docs/tools_reference/emcc.rst:284
 msgid ""
 "Closure will minify the name of `Module` itself, by default! Using "
 "``MODULARIZE`` will solve that as well. Another solution is to make sure a "
@@ -473,64 +460,64 @@ msgid ""
 "code runs, because then it will reuse that variable."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:288
+#: ../../../source/docs/tools_reference/emcc.rst:286
 msgid "``--closure-args=<args>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:289
+#: ../../../source/docs/tools_reference/emcc.rst:287
 msgid ""
 "[link] Pass arguments to the :term:`Closure compiler`. This is an "
 "alternative to ``EMCC_CLOSURE_ARGS``."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:292
+#: ../../../source/docs/tools_reference/emcc.rst:290
 msgid ""
 "For example, one might want to pass an externs file to avoid minifying JS "
 "functions defined in ``--pre-js`` or ``--post-js`` files. To pass to Closure "
 "the ``externs.js`` file containing those public APIs that should not be "
-"minified, one would add the flag: ``--closure-args=--externs=path/to/externs."
-"js``"
+"minified, one would add the flag: ``--closure-args=--externs=path/to/"
+"externs.js``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:298
+#: ../../../source/docs/tools_reference/emcc.rst:296
 msgid "``--pre-js <file>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:299
+#: ../../../source/docs/tools_reference/emcc.rst:297
 msgid ""
 "[link] Specify a file whose contents are added before the emitted code and "
 "optimized together with it. Note that this might not literally be the very "
-"first thing in the JS output, for example if ``MODULARIZE`` is used (see "
-"``src/settings.js``). If you want that, you can just prepend to the output "
-"from emscripten; the benefit of ``--pre-js`` is that it optimizes the code "
-"with the rest of the emscripten output, which allows better dead code "
-"elimination and minification, and it should only be used for that purpose. "
-"In particular, ``--pre-js`` code should not alter the main output from "
-"emscripten in ways that could confuse the optimizer, such as using ``--pre-"
-"js`` + ``--post-js`` to put all the output in an inner function scope (see "
-"``MODULARIZE`` for that)."
+"first thing in the JS output, for example if :ref:`MODULARIZE` is used. If "
+"you want that, you can just prepend to the output from emscripten; the "
+"benefit of ``--pre-js`` is that it optimizes the code with the rest of the "
+"emscripten output, which allows better dead code elimination and "
+"minification, and it should only be used for that purpose. In particular, "
+"``--pre-js`` code should not alter the main output from emscripten in ways "
+"that could confuse the optimizer, such as using ``--pre-js`` + ``--post-js`` "
+"to put all the output in an inner function scope (see :ref:`MODULARIZE` for "
+"that)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:302
+#: ../../../source/docs/tools_reference/emcc.rst:300
 msgid ""
 "`--pre-js` (but not `--post-js`) is also useful for specifying things on the "
 "``Module`` object, as it appears before the JS looks at ``Module`` (for "
 "example, you can define ``Module['print']`` there)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:306
+#: ../../../source/docs/tools_reference/emcc.rst:304
 msgid "``--post-js <file>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:307
+#: ../../../source/docs/tools_reference/emcc.rst:305
 msgid "[link] Like ``--pre-js``, but emits a file *after* the emitted code."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:310
+#: ../../../source/docs/tools_reference/emcc.rst:308
 msgid "``--extern-pre-js <file>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:311
+#: ../../../source/docs/tools_reference/emcc.rst:309
 msgid ""
 "[link] Specify a file whose contents are prepended to the JavaScript output. "
 "This file is prepended to the final JavaScript output, *after* all other "
@@ -542,69 +529,69 @@ msgid ""
 "`MODULARIZE`, etc.)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:321
+#: ../../../source/docs/tools_reference/emcc.rst:319
 msgid "``--extern-post-js <file>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:322
+#: ../../../source/docs/tools_reference/emcc.rst:320
 msgid "[link] Like ``--extern-pre-js``, but appends to the end."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:327
+#: ../../../source/docs/tools_reference/emcc.rst:325
 msgid "``--embed-file <file>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:328
+#: ../../../source/docs/tools_reference/emcc.rst:326
 msgid ""
 "[link] Specify a file (with path) to embed inside the generated WebAssembly "
 "module. The path is relative to the current directory at compile time. If a "
 "directory is passed here, its entire contents will be embedded."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:333
+#: ../../../source/docs/tools_reference/emcc.rst:331
 msgid ""
 "For example, if the command includes ``--embed-file dir/file.dat``, then "
 "``dir/file.dat`` must exist relative to the directory where you run *emcc*."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:336
+#: ../../../source/docs/tools_reference/emcc.rst:334
 msgid ""
 "Embedding files is generally more efficient than :ref:`preloading <emcc-"
 "preload-file>` as it avoids copying the file data at runtime."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:339
+#: ../../../source/docs/tools_reference/emcc.rst:337
 msgid ""
 "For more information about the ``--embed-file`` options, see :ref:`packaging-"
 "files`."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:344
+#: ../../../source/docs/tools_reference/emcc.rst:342
 msgid "``--preload-file <name>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:345
+#: ../../../source/docs/tools_reference/emcc.rst:343
 msgid ""
 "[link] Specify a file to preload before running the compiled code "
 "asynchronously. The path is relative to the current directory at compile "
 "time. If a directory is passed here, its entire contents will be embedded."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:350
+#: ../../../source/docs/tools_reference/emcc.rst:348
 msgid ""
 "Preloaded files are stored in **filename.data**, where **filename.html** is "
 "the main file you are compiling to. To run your code, you will need both the "
 "**.html** and the **.data**."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:354
+#: ../../../source/docs/tools_reference/emcc.rst:352
 msgid ""
 "This option is similar to :ref:`--embed-file <emcc-embed-file>`, except that "
-"it is only relevant when generating HTML (it uses asynchronous binary :term:"
-"`XHRs <XHR>`), or JavaScript that will be used in a web page."
+"it is only relevant when generating HTML (it uses asynchronous "
+"binary :term:`XHRs <XHR>`), or JavaScript that will be used in a web page."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:358
+#: ../../../source/docs/tools_reference/emcc.rst:356
 msgid ""
 "*emcc* runs `tools/file_packager <https://github.com/emscripten-core/"
 "emscripten/blob/main/tools/file_packager.py>`_ to do the actual packaging of "
@@ -614,83 +601,83 @@ msgid ""
 "before your main compiled code."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:365
+#: ../../../source/docs/tools_reference/emcc.rst:363
 msgid ""
-"For more information about the ``--preload-file`` options, see :ref:"
-"`packaging-files`."
+"For more information about the ``--preload-file`` options, "
+"see :ref:`packaging-files`."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:370
+#: ../../../source/docs/tools_reference/emcc.rst:368
 msgid "``--exclude-file <name>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:371
+#: ../../../source/docs/tools_reference/emcc.rst:369
 msgid ""
 "[link] Files and directories to be excluded from :ref:`--embed-file <emcc-"
 "embed-file>` and :ref:`--preload-file <emcc-preload-file>`. Wildcards (*) "
 "are supported."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:374
+#: ../../../source/docs/tools_reference/emcc.rst:372
 msgid "``--use-preload-plugins``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:375
+#: ../../../source/docs/tools_reference/emcc.rst:373
 msgid ""
 "[link] Tells the file packager to run preload plugins on the files as they "
 "are loaded. This performs tasks like decoding images and audio using the "
 "browser's codecs."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:380
+#: ../../../source/docs/tools_reference/emcc.rst:378
 msgid "``--shell-file <path>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:381
+#: ../../../source/docs/tools_reference/emcc.rst:379
 msgid ""
 "[link] The path name to a skeleton HTML file used when generating HTML "
 "output. The shell file used needs to have this token inside it: "
 "``{{{ SCRIPT }}}``."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:386
+#: ../../../source/docs/tools_reference/emcc.rst:384
 msgid ""
 "See `html/shell.html <https://github.com/emscripten-core/emscripten/blob/"
 "main/html/shell.html>`_ and `html/shell_minimal.html <https://github.com/"
 "emscripten-core/emscripten/blob/main/html/shell_minimal.html>`_ for examples."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:387
+#: ../../../source/docs/tools_reference/emcc.rst:385
 msgid ""
 "This argument is ignored if a target other than HTML is specified using the "
 "``-o`` option."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:391
+#: ../../../source/docs/tools_reference/emcc.rst:389
 msgid "``--source-map-base <base-url>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:392
+#: ../../../source/docs/tools_reference/emcc.rst:390
 msgid ""
 "[link] The base URL for the location where WebAssembly source maps will be "
 "published. Must be used with :ref:`-gsource-map <emcc-gsource-map>`."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:398
+#: ../../../source/docs/tools_reference/emcc.rst:396
 msgid "``--minify 0``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:399
+#: ../../../source/docs/tools_reference/emcc.rst:397
 msgid ""
 "[same as -g1 if passed at compile time, otherwise applies at link] Identical "
 "to ``-g1``."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:402
+#: ../../../source/docs/tools_reference/emcc.rst:400
 msgid "``--js-transform <cmd>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:403
+#: ../../../source/docs/tools_reference/emcc.rst:401
 msgid ""
 "[link] Specifies a ``<cmd>`` to be called on the generated code before it is "
 "optimized. This lets you modify the JavaScript, for example adding or "
@@ -698,44 +685,44 @@ msgid ""
 "together with the generated code."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:406
+#: ../../../source/docs/tools_reference/emcc.rst:404
 msgid ""
 "``<cmd>`` will be called with the file name of the generated code as a "
 "parameter. To modify the code, you can read the original data and then "
 "append to it or overwrite it with the modified data."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:408
+#: ../../../source/docs/tools_reference/emcc.rst:406
 msgid ""
 "``<cmd>`` is interpreted as a space-separated list of arguments, for "
 "example, ``<cmd>`` of **python processor.py** will cause a Python script to "
 "be run."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:412
+#: ../../../source/docs/tools_reference/emcc.rst:410
 msgid "``--bind``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:413
+#: ../../../source/docs/tools_reference/emcc.rst:411
 msgid ""
 "[link] Links against embind library.  Deprecated: Use ``-lembind`` instead."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:418
+#: ../../../source/docs/tools_reference/emcc.rst:416
 msgid "``--embind-emit-tsd <path>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:419
+#: ../../../source/docs/tools_reference/emcc.rst:417
 msgid ""
 "[link] Generates TypeScript definition file.  Deprecated: Use ``--emit-tsd`` "
 "instead."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:424
+#: ../../../source/docs/tools_reference/emcc.rst:422
 msgid "``--emit-tsd <path>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:425
+#: ../../../source/docs/tools_reference/emcc.rst:423
 msgid ""
 "[link] Generate a TypeScript definition file for the emscripten module. The "
 "definition file will include exported Wasm functions, runtime exports, and "
@@ -743,17 +730,17 @@ msgid ""
 "embind, the program will be instrumented and run in node."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:431
+#: ../../../source/docs/tools_reference/emcc.rst:429
 msgid "``--ignore-dynamic-linking``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:432
+#: ../../../source/docs/tools_reference/emcc.rst:430
 msgid ""
 "[link] Tells the compiler to ignore dynamic linking (the user will need to "
 "manually link to the shared libraries later on)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:435
+#: ../../../source/docs/tools_reference/emcc.rst:433
 msgid ""
 "Normally *emcc* will simply link in code from the dynamic library as though "
 "it were statically linked, which will fail if the same dynamic library is "
@@ -761,80 +748,80 @@ msgid ""
 "allows the build system to proceed without errors."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:439
+#: ../../../source/docs/tools_reference/emcc.rst:437
 msgid "``--js-library <lib>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:440
+#: ../../../source/docs/tools_reference/emcc.rst:438
 msgid ""
 "[link] A JavaScript library to use in addition to those in Emscripten's core "
-"libraries (src/library_*)."
+"libraries (`src/lib/lib*.js`_)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:445
+#: ../../../source/docs/tools_reference/emcc.rst:443
 msgid "``-v``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:446
+#: ../../../source/docs/tools_reference/emcc.rst:444
 msgid "[general] Turns on verbose output."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:449
+#: ../../../source/docs/tools_reference/emcc.rst:447
 msgid ""
 "This will print the internal sub-commands run by emscripten as well as ``-"
 "v`` to *Clang*."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:452
+#: ../../../source/docs/tools_reference/emcc.rst:450
 msgid ""
 "``emcc -v`` is a useful tool for diagnosing errors. It works with or without "
 "other arguments."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:454
+#: ../../../source/docs/tools_reference/emcc.rst:452
 msgid "``--check``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:455
+#: ../../../source/docs/tools_reference/emcc.rst:453
 msgid ""
 "[general] Runs Emscripten's internal sanity checks and reports any issues "
 "with the current configuration."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:461
+#: ../../../source/docs/tools_reference/emcc.rst:459
 msgid "``--cache <directory>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:462
+#: ../../../source/docs/tools_reference/emcc.rst:460
 msgid ""
 "[general] Sets the directory to use as the Emscripten cache. The Emscripten "
 "cache is used to store pre-built versions of ``libc``, ``libcxx`` and other "
 "libraries."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:467
+#: ../../../source/docs/tools_reference/emcc.rst:465
 msgid ""
 "If using this in combination with ``--clear-cache``, be sure to specify this "
 "argument first."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:470
+#: ../../../source/docs/tools_reference/emcc.rst:468
 msgid ""
 "The Emscripten cache defaults to ``emscripten/cache`` but can be overridden "
 "using the ``EM_CACHE`` environment variable or ``CACHE`` config setting."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:475
+#: ../../../source/docs/tools_reference/emcc.rst:473
 msgid "``--clear-cache``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:476
+#: ../../../source/docs/tools_reference/emcc.rst:474
 msgid ""
 "[general] Manually clears the cache of compiled Emscripten system libraries "
 "(libc++, libc++abi, libc)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:480
+#: ../../../source/docs/tools_reference/emcc.rst:478
 msgid ""
 "This is normally handled automatically, but if you update LLVM in-place "
 "(instead of having a different directory for a new version), the caching "
@@ -844,17 +831,17 @@ msgid ""
 "cleared, this process will exit."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:487
+#: ../../../source/docs/tools_reference/emcc.rst:485
 msgid ""
 "By default this will also clear any download ports since the ports directory "
 "is usually within the cache directory."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:492
+#: ../../../source/docs/tools_reference/emcc.rst:490
 msgid "``--use-port=<port>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:493
+#: ../../../source/docs/tools_reference/emcc.rst:491
 msgid ""
 "[compile+link] Use the specified port. If you need to use more than one port "
 "you can use this option multiple times (ex: ``--use-port=sdl2 --use-"
@@ -866,38 +853,38 @@ msgid ""
 "ports``."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:505
+#: ../../../source/docs/tools_reference/emcc.rst:503
 msgid "``--clear-ports``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:506
+#: ../../../source/docs/tools_reference/emcc.rst:504
 msgid ""
 "[general] Manually clears the local copies of ports from the Emscripten "
 "Ports repos (sdl2, etc.). This also clears the cache, to remove their builds."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:510
+#: ../../../source/docs/tools_reference/emcc.rst:508
 msgid ""
 "You should only need to do this if a problem happens and you want all ports "
 "that you use to be downloaded and built from scratch. After this operation "
 "is complete, this process will exit."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:516
+#: ../../../source/docs/tools_reference/emcc.rst:514
 msgid "``--show-ports``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:517
+#: ../../../source/docs/tools_reference/emcc.rst:515
 msgid ""
 "[general] Shows the list of available projects in the Emscripten Ports "
 "repos. After this operation is complete, this process will exit."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:520
+#: ../../../source/docs/tools_reference/emcc.rst:518
 msgid "``-Wwarn-absolute-paths``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:521
+#: ../../../source/docs/tools_reference/emcc.rst:519
 msgid ""
 "[compile+link] Enables warnings about the use of absolute paths in ``-I`` "
 "and ``-L`` command line directives. This is used to warn against "
@@ -905,136 +892,138 @@ msgid ""
 "referring to nonportable local system headers."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:526
+#: ../../../source/docs/tools_reference/emcc.rst:524
 msgid "``--emrun``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:527
+#: ../../../source/docs/tools_reference/emcc.rst:525
 msgid ""
 "[link] Enables the generated output to be aware of the :ref:`emrun <Running-"
 "html-files-with-emrun>` command line tool. This allows ``stdout``, "
 "``stderr`` and ``exit(returncode)`` capture when running the generated "
-"application through *emrun*. (This enables `EXIT_RUNTIME=1`, allowing normal "
-"runtime exiting with return code passing.)"
+"application through *emrun*. (This enables `EXIT_RUNTIME=1` by default, "
+"allowing normal runtime exiting with return code passing. If ``-"
+"sEXIT_RUNTIME=0`` is passed explicitly, ``stdout`` and ``stderr`` are still "
+"captured, but the application does not report an exit code to *emrun*.)"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:530
+#: ../../../source/docs/tools_reference/emcc.rst:528
 msgid "``--cpuprofiler``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:531
+#: ../../../source/docs/tools_reference/emcc.rst:529
 msgid ""
 "[link] Embeds a simple CPU profiler onto the generated page. Use this to "
 "perform cursory interactive performance profiling."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:534
+#: ../../../source/docs/tools_reference/emcc.rst:532
 msgid "``--memoryprofiler``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:535
+#: ../../../source/docs/tools_reference/emcc.rst:533
 msgid ""
 "[link] Embeds a memory allocation tracker onto the generated page. Use this "
 "to profile the application usage of the Emscripten HEAP."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:538
+#: ../../../source/docs/tools_reference/emcc.rst:536
 msgid "``--threadprofiler``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:539
+#: ../../../source/docs/tools_reference/emcc.rst:537
 msgid ""
 "[link] Embeds a thread activity profiler onto the generated page. Use this "
 "to profile the application usage of pthreads when targeting multithreaded "
 "builds (-pthread)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:544
+#: ../../../source/docs/tools_reference/emcc.rst:542
 msgid "``--em-config <path>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:545
+#: ../../../source/docs/tools_reference/emcc.rst:543
 msgid ""
 "[general] Specifies the location of the **.emscripten** configuration file.  "
 "If not specified emscripten will search for ``.emscripten`` first in the "
-"emscripten directory itself, and then in the user's home directory (``~/."
-"emscripten``). This can be overridden using the ``EM_CONFIG`` environment "
-"variable."
+"emscripten directory itself, and then in the user's home directory "
+"(``~/.emscripten``). This can be overridden using the ``EM_CONFIG`` "
+"environment variable."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:551
+#: ../../../source/docs/tools_reference/emcc.rst:549
 msgid "``--valid-abspath <path>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:552
+#: ../../../source/docs/tools_reference/emcc.rst:550
 msgid ""
 "[compile+link] Note an allowed absolute path, which we should not warn about "
 "(absolute include paths normally are warned about, since they may refer to "
 "the local system headers etc. which we need to avoid when cross-compiling)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:559
+#: ../../../source/docs/tools_reference/emcc.rst:557
 msgid "``-o <target>``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:560
+#: ../../../source/docs/tools_reference/emcc.rst:558
 msgid ""
 "[link] When linking an executable, the ``target`` file name extension "
 "defines the output type to be generated:"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:563
+#: ../../../source/docs/tools_reference/emcc.rst:561
 msgid ""
 "<name> **.js** : JavaScript (+ separate **<name>.wasm** file if emitting "
 "WebAssembly). (default)"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:564
+#: ../../../source/docs/tools_reference/emcc.rst:562
 msgid ""
 "<name> **.mjs** : ES6 JavaScript module (+ separate **<name>.wasm** file if "
 "emitting WebAssembly)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:565
+#: ../../../source/docs/tools_reference/emcc.rst:563
 msgid ""
 "<name> **.html** : HTML + separate JavaScript file (**<name>.js**; + "
 "separate **<name>.wasm** file if emitting WebAssembly)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:566
+#: ../../../source/docs/tools_reference/emcc.rst:564
 msgid ""
 "<name> **.wasm** : WebAssembly without JavaScript support code (\"standalone "
 "Wasm\"; this enables ``STANDALONE_WASM``)."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:568
+#: ../../../source/docs/tools_reference/emcc.rst:566
 msgid ""
 "These rules only apply when linking.  When compiling to object code (See `-"
 "c` below) the name of the output file is irrelevant."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:571
+#: ../../../source/docs/tools_reference/emcc.rst:569
 msgid ""
 "Note: Linking to a file with no extension (or a file ending in ``.out``, "
 "like ``a.out``) will cause the generated JavaScript file to be exectuable, "
 "and include a ``#!`` line to make it runnable directly."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:577
+#: ../../../source/docs/tools_reference/emcc.rst:575
 msgid "``-c``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:578
+#: ../../../source/docs/tools_reference/emcc.rst:576
 msgid ""
 "[compile] Tells *emcc* to emit an object file which can then be linked with "
 "other object files to produce an executable."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:581
+#: ../../../source/docs/tools_reference/emcc.rst:579
 msgid "``--output-eol windows|linux``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:582
+#: ../../../source/docs/tools_reference/emcc.rst:580
 msgid ""
 "[link] Specifies the line ending to generate for the text files that are "
 "outputted. If \"--output-eol windows\" is passed, the final output files "
@@ -1043,11 +1032,11 @@ msgid ""
 "endings."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:585
+#: ../../../source/docs/tools_reference/emcc.rst:583
 msgid "``--cflags``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:586
+#: ../../../source/docs/tools_reference/emcc.rst:584
 msgid ""
 "[other] Prints out the flags ``emcc`` would pass to ``clang`` to compile "
 "source code to object form. You can use this to invoke clang yourself, and "
@@ -1055,82 +1044,78 @@ msgid ""
 "JS."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:592
+#: ../../../source/docs/tools_reference/emcc.rst:590
 msgid "Environment variables"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:593
+#: ../../../source/docs/tools_reference/emcc.rst:591
 msgid "*emcc* is affected by several environment variables, as listed below:"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:595
+#: ../../../source/docs/tools_reference/emcc.rst:593
 msgid "``EMMAKEN_JUST_CONFIGURE`` [other]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:596
+#: ../../../source/docs/tools_reference/emcc.rst:594
 msgid "``EMCC_AUTODEBUG`` [compile+link]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:597
+#: ../../../source/docs/tools_reference/emcc.rst:595
 msgid "``EMCC_CFLAGS`` [compile+link]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:598
+#: ../../../source/docs/tools_reference/emcc.rst:596
 msgid "``EMCC_CORES`` [general]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:599
+#: ../../../source/docs/tools_reference/emcc.rst:597
 msgid "``EMCC_DEBUG`` [general]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:600
+#: ../../../source/docs/tools_reference/emcc.rst:598
 msgid "``EMCC_DEBUG_SAVE`` [general]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:601
+#: ../../../source/docs/tools_reference/emcc.rst:599
 msgid "``EMCC_FORCE_STDLIBS`` [link]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:602
-msgid "``EMCC_ONLY_FORCED_STDLIBS`` [link]"
-msgstr ""
-
-#: ../../../source/docs/tools_reference/emcc.rst:603
+#: ../../../source/docs/tools_reference/emcc.rst:600
 msgid "``EMCC_LOCAL_PORTS`` [compile+link]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:604
+#: ../../../source/docs/tools_reference/emcc.rst:601
 msgid ""
 "``EMCC_CLOSURE_ARGS`` [link] arguments to be passed to *Closure Compiler*"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:605
+#: ../../../source/docs/tools_reference/emcc.rst:602
 msgid "``EMCC_STRICT`` [general]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:606
+#: ../../../source/docs/tools_reference/emcc.rst:603
 msgid "``EMCC_SKIP_SANITY_CHECK`` [general]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:607
+#: ../../../source/docs/tools_reference/emcc.rst:604
 msgid "``EM_IGNORE_SANITY`` [general]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:608
+#: ../../../source/docs/tools_reference/emcc.rst:605
 msgid "``EM_CONFIG`` [general]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:609
+#: ../../../source/docs/tools_reference/emcc.rst:606
 msgid "``EM_LLVM_ROOT`` [compile+link]"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:610
+#: ../../../source/docs/tools_reference/emcc.rst:607
 msgid ""
 "``_EMCC_CCACHE`` [general] Internal setting that is set to 1 by emsdk when "
 "integrating with ccache compiler frontend"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:612
+#: ../../../source/docs/tools_reference/emcc.rst:609
 msgid ""
 "Search for 'os.environ' in `emcc.py <https://github.com/emscripten-core/"
 "emscripten/blob/main/emcc.py>`_ to see how these are used. The most "
@@ -1139,45 +1124,45 @@ msgid ""
 "reviewed."
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:615
+#: ../../../source/docs/tools_reference/emcc.rst:612
 msgid "Todo"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:615
+#: ../../../source/docs/tools_reference/emcc.rst:612
 msgid ""
 "In case we choose to document them properly in future, below are some of "
 "the :ref:`-s<emcc-s-option-value>` options that are documented in the site "
 "are listed below. Note that this is not exhaustive by any means:"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:617
+#: ../../../source/docs/tools_reference/emcc.rst:614
 msgid "``-sFULL_ES2``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:618
+#: ../../../source/docs/tools_reference/emcc.rst:615
 msgid "``-sLEGACY_GL_EMULATION``:"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:620
+#: ../../../source/docs/tools_reference/emcc.rst:617
 msgid "``-sGL_UNSAFE_OPTS``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:621
+#: ../../../source/docs/tools_reference/emcc.rst:618
 msgid "``-sGL_FFP_ONLY``"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:623
+#: ../../../source/docs/tools_reference/emcc.rst:620
 msgid "ASSERTIONS"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:624
+#: ../../../source/docs/tools_reference/emcc.rst:621
 msgid "SAFE_HEAP"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:625
+#: ../../../source/docs/tools_reference/emcc.rst:622
 msgid "-sDISABLE_EXCEPTION_CATCHING=0"
 msgstr ""
 
-#: ../../../source/docs/tools_reference/emcc.rst:626
+#: ../../../source/docs/tools_reference/emcc.rst:623
 msgid "INLINING_LIMIT="
 msgstr ""
